@@ -3,111 +3,246 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La Piazza — Меню ресторана</title>
+  <title>Gusto — Ресторан с Вкусом</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <!-- 1. Шапка (Flexbox) -->
   <header class="header">
-    <div class="logo">La Piazza</div>
-    <nav class="nav">
-      <a href="#menu">Меню</a>
-      <a href="#about">О нас</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <a href="#contacts" class="btn btn--outline">Забронировать</a>
+    <div class="header__inner">
+      <a href="#" class="logo">
+        <div class="logo__text">
+          <span class="logo__title">Gusto</span>
+          <span class="logo__subtitle">РЕСТОРАН С ВКУСОМ</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#menu">Меню</a>
+        <a href="#about">О нас</a>
+        <a href="#events">События</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" aria-label="Поиск">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        
+        <!-- Ручное переключение Desktop/Mobile -->
+        <div class="view-switch">
+          <button class="view-btn is-active" data-view="desktop">Desktop</button>
+          <button class="view-btn" data-view="mobile">Mobile</button>
+        </div>
+
+        <button class="btn btn--primary">Забронировать стол</button>
+      </div>
+    </div>
   </header>
 
-  <section class="hero">
-    <div class="hero__content">
-      <h1 class="hero__title">La Piazza</h1>
-      <p class="hero__subtitle">Вкус, объединяющий людей</p>
-      <a href="#menu" class="btn btn--solid">Посмотреть меню</a>
-    </div>
-  </section>
-
   <main>
-    <section class="menu" id="menu">
-      <h2 class="menu__title">Популярные блюда</h2>
+    <!-- 2. Герой-секция (Grid) -->
+    <section class="hero">
+      <div class="hero__bg" style="background-image: url('images/hero.jpg');"></div>
+      <div class="hero__content">
+        <p class="hero__subtitle">— Gusto</p>
+        <h1 class="hero__title">Вкус<br>вдохновляет</h1>
+        <p class="hero__desc">Современная кухня, уютная атмосфера и особенные моменты — в самом сердце города.</p>
+        <div class="hero__buttons">
+          <button class="btn btn--primary">Забронировать стол</button>
+          <button class="btn btn--outline">Посмотреть меню</button>
+        </div>
+      </div>
+      <div class="hero__quote">
+        <p>Хорошая<br>еда —<br>всегда<br>отличная<br>идея ♡</p>
+      </div>
+    </section>
 
-      <div class="menu__grid">
+    <!-- 3. Преимущества (Grid) -->
+    <section class="features">
+      <div class="feature">
+        <span class="feature__icon">👨‍🍳</span>
+        <div>
+          <h4>Авторская кухня</h4>
+          <p>Уникальные блюда</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature__icon">🌿</span>
+        <div>
+          <h4>Свежие ингредиенты</h4>
+          <p>От локальных фермеров</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature__icon">🍷</span>
+        <div>
+          <h4>Широкая винная карта</h4>
+          <p>Более 100 позиций</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature__icon">⭐</span>
+        <div>
+          <h4>Высокие оценки</h4>
+          <p>4.9 на Яндекс.Картах</p>
+        </div>
+      </div>
+    </section>
 
-        <article class="card" tabindex="0">
-          <div class="card__image">
-            <img src="images/pasta.jpg" alt="Паста Карбонара">
+    <!-- 4. Популярные блюда (Grid) -->
+    <section class="popular" id="menu">
+      <div class="section-header">
+        <h2>Популярные блюда</h2>
+        <a href="#" class="link-more">Смотреть все →</a>
+      </div>
+      <div class="dishes">
+        <!-- 1. Паста -->
+        <article class="dish-card">
+          <img src="images/pasta.jpg" alt="Паста" class="dish-img">
+          <div class="dish-info">
+            <h3>Паста Карбонара</h3>
+            <p class="dish-desc">Классический рецепт с пармезаном</p>
+            <div class="dish-bottom">
+              <span class="dish-price">590 ₽</span>
+              <button class="btn-cart">🛒</button>
+            </div>
           </div>
-          <div class="card__body">
-            <h3 class="card__name">Паста Карбонара</h3>
-            <p class="card__desc">Классическая паста с беконом, яйцом и пармезаном</p>
-            <span class="card__price">650 ₽</span>
+        </article>
+        
+        <!-- 2. Пицца -->
+        <article class="dish-card">
+          <img src="images/pizza.jpg" alt="Пицца" class="dish-img">
+          <div class="dish-info">
+            <h3>Пицца Маргарита</h3>
+            <p class="dish-desc">Томатный соус, моцарелла, базилик</p>
+            <div class="dish-bottom">
+              <span class="dish-price">650 ₽</span>
+              <button class="btn-cart">🛒</button>
+            </div>
           </div>
         </article>
 
-        <article class="card" tabindex="0">
-          <div class="card__image">
-            <img src="images/caprese.jpg" alt="Салат Капрезе">
-          </div>
-          <div class="card__body">
-            <h3 class="card__name">Салат Капрезе</h3>
-            <p class="card__desc">Томаты, моцарелла, базилик и оливковое масло</p>
-            <span class="card__price">480 ₽</span>
-          </div>
-        </article>
-
-        <article class="card" tabindex="0">
-          <div class="card__image">
-            <img src="images/calamari.jpg" alt="Кальмары на гриле">
-          </div>
-          <div class="card__body">
-            <h3 class="card__name">Кальмары на гриле</h3>
-            <p class="card__desc">Свежие кальмары с лимоном и зеленью</p>
-            <span class="card__price">590 ₽</span>
+        <!-- 3. Капрезе -->
+        <article class="dish-card">
+          <img src="images/caprese.jpg" alt="Капрезе" class="dish-img">
+          <div class="dish-info">
+            <h3>Салат Капрезе</h3>
+            <p class="dish-desc">Свежие томаты, моцарелла, базилик</p>
+            <div class="dish-bottom">
+              <span class="dish-price">480 ₽</span>
+              <button class="btn-cart">🛒</button>
+            </div>
           </div>
         </article>
 
-        <article class="card" tabindex="0">
-          <div class="card__image">
-            <img src="images/pizza.jpg" alt="Пицца Маргарита">
-          </div>
-          <div class="card__body">
-            <h3 class="card__name">Пицца Маргарита</h3>
-            <p class="card__desc">Томатный соус, моцарелла и свежий базилик</p>
-            <span class="card__price">520 ₽</span>
-          </div>
-        </article>
-
-        <article class="card" tabindex="0">
-          <div class="card__image">
-            <img src="images/tiramisu.jpg" alt="Тирамису">
-          </div>
-          <div class="card__body">
-            <h3 class="card__name">Тирамису</h3>
-            <p class="card__desc">Классический итальянский десерт с маскарпоне</p>
-            <span class="card__price">390 ₽</span>
+        <!-- 4. Тирамису -->
+        <article class="dish-card">
+          <img src="images/tiramisu.jpg" alt="Тирамису" class="dish-img">
+          <div class="dish-info">
+            <h3>Тирамису</h3>
+            <p class="dish-desc">Классический итальянский десерт</p>
+            <div class="dish-bottom">
+              <span class="dish-price">450 ₽</span>
+              <button class="btn-cart">🛒</button>
+            </div>
           </div>
         </article>
+      </div>
+    </section>
 
-        <article class="card" tabindex="0">
-          <div class="card__image">
-            <img src="images/panna-cotta.jpg" alt="Панна-котта">
+    <!-- 5. Блок бронирования (Grid) -->
+    <section class="booking" id="booking">
+      <div class="booking__img" style="background-image: url('images/interior.jpg');">
+        <div class="booking__img-text">Место для особенных встреч ♡</div>
+      </div>
+      <div class="booking__form">
+        <h2>Забронируйте столик</h2>
+        <p>Выберите дату, время и количество гостей</p>
+        <form>
+          <div class="form-group">
+            <label>📅 Дата</label>
+            <input type="date" value="2026-04-12">
           </div>
-          <div class="card__body">
-            <h3 class="card__name">Панна-котта</h3>
-            <p class="card__desc">Нежный сливочный десерт с ягодным соусом</p>
-            <span class="card__price">350 ₽</span>
+          <div class="form-group">
+            <label>🕒 Время</label>
+            <input type="time" value="19:00">
           </div>
+          <div class="form-group">
+            <label>👤 Гости</label>
+            <select>
+              <option>2 гостя</option>
+              <option>3 гостя</option>
+              <option>4 гостя</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Забронировать стол</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. Отзывы (Grid) -->
+    <section class="reviews">
+      <div class="section-header">
+        <h2>Отзывы гостей</h2>
+        <a href="#" class="link-more">Смотреть все →</a>
+      </div>
+      <div class="reviews__grid">
+        <article class="review-card">
+          <div class="review-header">
+            <h4>Анна К.</h4>
+            <div class="stars">★★★★★</div>
+          </div>
+          <p>Отличная кухня и приятная атмосфера. Обязательно вернёмся!</p>
         </article>
-
+        <article class="review-card">
+          <div class="review-header">
+            <h4>Игорь М.</h4>
+            <div class="stars">★★★★★</div>
+          </div>
+          <p>Лучший стейк в городе. Прекрасное обслуживание!</p>
+        </article>
+        <article class="review-card">
+          <div class="review-header">
+            <h4>Екатерина Л.</h4>
+            <div class="stars">★★★★★</div>
+          </div>
+          <p>Уютное место для встреч с друзьями. Всё на высшем уровне!</p>
+        </article>
       </div>
     </section>
   </main>
 
+  <!-- 7. Подвал (Flexbox) -->
   <footer class="footer" id="contacts">
-    <p class="footer__logo">La Piazza</p>
-    <p class="footer__text">Москва, ул. Примерная, 10</p>
-    <p class="footer__text">Телефон: +7 (999) 123-45-67</p>
-    <p class="footer__copy">© 2026 La Piazza. Все права защищены.</p>
+    <div class="footer__inner">
+      <div class="footer-brand">
+        <span>Gusto</span>
+      </div>
+      <div class="footer-nav">
+        <a href="#">Меню</a>
+        <a href="#">О нас</a>
+        <a href="#">События</a>
+        <a href="#">Контакты</a>
+      </div>
+      <div class="footer-contacts">
+        <p>Москва, ул. Примерная, 25</p>
+        <p>Ежедневно 12:00 – 23:00</p>
+        <p>+7 (495) 123-45-67</p>
+      </div>
+      <div class="footer-social">
+        <a href="#">VK</a>
+        <a href="#">TG</a>
+        <a href="#">IG</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Gusto. Все права защищены.</p>
+    </div>
   </footer>
 
+  <script src="js/app.js"></script>
 </body>
 </html>
