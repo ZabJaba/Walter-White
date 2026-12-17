@@ -1,248 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gusto — Ресторан с Вкусом</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodGo — доставка еды</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-  <!-- 1. Шапка (Flexbox) -->
-  <header class="header">
-    <div class="header__inner">
-      <a href="#" class="logo">
-        <div class="logo__text">
-          <span class="logo__title">Gusto</span>
-          <span class="logo__subtitle">РЕСТОРАН С ВКУСОМ</span>
+  <!-- Шапка сайта -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-orange" href="#">FoodGo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <div class="ms-lg-4 my-3 my-lg-0">
+          <small class="text-secondary d-block">Адрес доставки</small>
+          <strong>ул. Ленина, 10</strong>
         </div>
-      </a>
-
-      <nav class="nav">
-        <a href="#menu">Меню</a>
-        <a href="#about">О нас</a>
-        <a href="#events">События</a>
-        <a href="#gallery">Галерея</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-
-      <div class="header__actions">
-        <button class="icon-btn" aria-label="Поиск">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        
-        <!-- Ручное переключение Desktop/Mobile -->
-        <div class="view-switch">
-          <button class="view-btn is-active" data-view="desktop">Desktop</button>
-          <button class="view-btn" data-view="mobile">Mobile</button>
-        </div>
-
-        <button class="btn btn--primary">Забронировать стол</button>
+        <form class="d-flex my-3 my-lg-0 ms-lg-auto me-lg-3" role="search">
+          <input class="form-control" type="search" placeholder="Найти блюдо" aria-label="Поиск блюд">
+        </form>
+        <button class="btn btn-outline-secondary me-2" type="button">♡ Избранное</button>
+        <a class="btn btn-orange" href="#cart">Корзина</a>
       </div>
     </div>
-  </header>
+  </nav>
 
   <main>
-    <!-- 2. Герой-секция (Grid) -->
-    <section class="hero">
-      <div class="hero__bg" style="background-image: url('images/hero.jpg');"></div>
-      <div class="hero__content">
-        <p class="hero__subtitle">— Gusto</p>
-        <h1 class="hero__title">Вкус<br>вдохновляет</h1>
-        <p class="hero__desc">Современная кухня, уютная атмосфера и особенные моменты — в самом сердце города.</p>
-        <div class="hero__buttons">
-          <button class="btn btn--primary">Забронировать стол</button>
-          <button class="btn btn--outline">Посмотреть меню</button>
-        </div>
-      </div>
-      <div class="hero__quote">
-        <p>Хорошая<br>еда —<br>всегда<br>отличная<br>идея ♡</p>
-      </div>
-    </section>
-
-    <!-- 3. Преимущества (Grid) -->
-    <section class="features">
-      <div class="feature">
-        <span class="feature__icon">👨‍🍳</span>
-        <div>
-          <h4>Авторская кухня</h4>
-          <p>Уникальные блюда</p>
-        </div>
-      </div>
-      <div class="feature">
-        <span class="feature__icon">🌿</span>
-        <div>
-          <h4>Свежие ингредиенты</h4>
-          <p>От локальных фермеров</p>
-        </div>
-      </div>
-      <div class="feature">
-        <span class="feature__icon">🍷</span>
-        <div>
-          <h4>Широкая винная карта</h4>
-          <p>Более 100 позиций</p>
-        </div>
-      </div>
-      <div class="feature">
-        <span class="feature__icon">⭐</span>
-        <div>
-          <h4>Высокие оценки</h4>
-          <p>4.9 на Яндекс.Картах</p>
+    <!-- Рекламный баннер -->
+    <section class="container my-4">
+      <div class="promo-banner p-4 p-md-5 rounded-3">
+        <div class="row align-items-center">
+          <div class="col-md-7">
+            <span class="badge text-bg-warning mb-2">Доставка от 30 минут</span>
+            <h1 class="display-5 fw-bold">Вкусная еда<br>с доставкой домой</h1>
+            <p class="mb-4">Выбирайте любимые блюда из меню и заказывайте онлайн.</p>
+            <a href="#dishes" class="btn btn-orange btn-lg">Выбрать блюда</a>
+          </div>
+          <div class="col-md-5 mt-4 mt-md-0">
+            <img class="img-fluid rounded-3 promo-image"
+                 src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80"
+                 alt="Пицца с сыром и овощами">
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Популярные блюда (Grid) -->
-    <section class="popular" id="menu">
-      <div class="section-header">
-        <h2>Популярные блюда</h2>
-        <a href="#" class="link-more">Смотреть все →</a>
-      </div>
-      <div class="dishes">
-        <!-- 1. Паста -->
-        <article class="dish-card">
-          <img src="images/pasta.jpg" alt="Паста" class="dish-img">
-          <div class="dish-info">
-            <h3>Паста Карбонара</h3>
-            <p class="dish-desc">Классический рецепт с пармезаном</p>
-            <div class="dish-bottom">
-              <span class="dish-price">590 ₽</span>
-              <button class="btn-cart">🛒</button>
-            </div>
-          </div>
-        </article>
-        
-        <!-- 2. Пицца -->
-        <article class="dish-card">
-          <img src="images/pizza.jpg" alt="Пицца" class="dish-img">
-          <div class="dish-info">
-            <h3>Пицца Маргарита</h3>
-            <p class="dish-desc">Томатный соус, моцарелла, базилик</p>
-            <div class="dish-bottom">
-              <span class="dish-price">650 ₽</span>
-              <button class="btn-cart">🛒</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3. Капрезе -->
-        <article class="dish-card">
-          <img src="images/caprese.jpg" alt="Капрезе" class="dish-img">
-          <div class="dish-info">
-            <h3>Салат Капрезе</h3>
-            <p class="dish-desc">Свежие томаты, моцарелла, базилик</p>
-            <div class="dish-bottom">
-              <span class="dish-price">480 ₽</span>
-              <button class="btn-cart">🛒</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4. Тирамису -->
-        <article class="dish-card">
-          <img src="images/tiramisu.jpg" alt="Тирамису" class="dish-img">
-          <div class="dish-info">
-            <h3>Тирамису</h3>
-            <p class="dish-desc">Классический итальянский десерт</p>
-            <div class="dish-bottom">
-              <span class="dish-price">450 ₽</span>
-              <button class="btn-cart">🛒</button>
-            </div>
-          </div>
-        </article>
+    <!-- Категории -->
+    <section class="container mb-5">
+      <h2 class="h3 fw-bold mb-3">Категории</h2>
+      <div class="row g-2">
+        <div class="col-6 col-sm-4 col-lg"><a class="category btn btn-light w-100" href="#dishes">🍕 Пицца</a></div>
+        <div class="col-6 col-sm-4 col-lg"><a class="category btn btn-light w-100" href="#dishes">🍔 Бургеры</a></div>
+        <div class="col-6 col-sm-4 col-lg"><a class="category btn btn-light w-100" href="#dishes">🍣 Суши</a></div>
+        <div class="col-6 col-sm-4 col-lg"><a class="category btn btn-light w-100" href="#dishes">🥗 Салаты</a></div>
+        <div class="col-6 col-sm-4 col-lg"><a class="category btn btn-light w-100" href="#dishes">🍰 Десерты</a></div>
       </div>
     </section>
 
-    <!-- 5. Блок бронирования (Grid) -->
-    <section class="booking" id="booking">
-      <div class="booking__img" style="background-image: url('images/interior.jpg');">
-        <div class="booking__img-text">Место для особенных встреч ♡</div>
-      </div>
-      <div class="booking__form">
-        <h2>Забронируйте столик</h2>
-        <p>Выберите дату, время и количество гостей</p>
-        <form>
-          <div class="form-group">
-            <label>📅 Дата</label>
-            <input type="date" value="2026-04-12">
-          </div>
-          <div class="form-group">
-            <label>🕒 Время</label>
-            <input type="time" value="19:00">
-          </div>
-          <div class="form-group">
-            <label>👤 Гости</label>
-            <select>
-              <option>2 гостя</option>
-              <option>3 гостя</option>
-              <option>4 гостя</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn--primary btn--full">Забронировать стол</button>
-        </form>
+    <!-- Популярные блюда -->
+    <section class="container mb-5" id="dishes">
+      <h2 class="h3 fw-bold mb-3">Популярные блюда</h2>
+      <div class="row g-3">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="card h-100">
+            <img class="card-img-top dish-image" src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80" alt="Пицца Маргарита">
+            <div class="card-body">
+              <span class="badge text-bg-warning">Хит</span>
+              <div class="small text-secondary mt-2">★ 4.9 · 450 г</div>
+              <h3 class="h5 mt-2">Пицца «Маргарита»</h3>
+              <p class="small text-secondary">Томатный соус, моцарелла, базилик.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <strong>590 ₽</strong>
+                <button class="btn btn-sm btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Добавить</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="card h-100">
+            <img class="card-img-top dish-image" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Бургер">
+            <div class="card-body">
+              <span class="badge text-bg-success">Популярное</span>
+              <div class="small text-secondary mt-2">★ 4.8 · 380 г</div>
+              <h3 class="h5 mt-2">Бургер «Биг Чиз»</h3>
+              <p class="small text-secondary">Говяжья котлета, чеддер, овощи, соус.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <strong>490 ₽</strong>
+                <button class="btn btn-sm btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Добавить</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="card h-100">
+            <img class="card-img-top dish-image" src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=80" alt="Роллы Филадельфия">
+            <div class="card-body">
+              <span class="badge text-bg-danger">−15%</span>
+              <div class="small text-secondary mt-2">★ 5.0 · 320 г</div>
+              <h3 class="h5 mt-2">Роллы «Филадельфия»</h3>
+              <p class="small text-secondary">Лосось, сливочный сыр, огурец, рис.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <strong>790 ₽</strong>
+                <button class="btn btn-sm btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Добавить</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="card h-100">
+            <img class="card-img-top dish-image" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" alt="Овощной салат">
+            <div class="card-body">
+              <span class="badge text-bg-secondary">Лёгкое</span>
+              <div class="small text-secondary mt-2">★ 4.7 · 280 г</div>
+              <h3 class="h5 mt-2">Салат «Зелёный»</h3>
+              <p class="small text-secondary">Авокадо, томаты, листья салата.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <strong>420 ₽</strong>
+                <button class="btn btn-sm btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Добавить</button>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- 6. Отзывы (Grid) -->
-    <section class="reviews">
-      <div class="section-header">
-        <h2>Отзывы гостей</h2>
-        <a href="#" class="link-more">Смотреть все →</a>
+    <!-- Подборки и предложения -->
+    <section class="container mb-5" id="offers">
+      <h2 class="h3 fw-bold mb-3">Популярные предложения</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="offer-box h-100 p-4 rounded-3">
+            <span class="badge text-bg-warning">Комбо</span>
+            <h3 class="h4 mt-2">Обед для двоих</h3>
+            <p>Две пиццы и два напитка по специальной цене.</p>
+            <strong>от 1 190 ₽</strong>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="offer-box offer-box-light h-100 p-4 rounded-3">
+            <span class="badge text-bg-danger">−20%</span>
+            <h3 class="h4 mt-2">Скидка на десерты</h3>
+            <p>Добавьте к заказу что-нибудь сладкое.</p>
+            <strong>от 190 ₽</strong>
+          </div>
+        </div>
       </div>
-      <div class="reviews__grid">
-        <article class="review-card">
-          <div class="review-header">
-            <h4>Анна К.</h4>
-            <div class="stars">★★★★★</div>
+    </section>
+
+    <!-- Рестораны -->
+    <section class="container mb-5" id="restaurants">
+      <h2 class="h3 fw-bold mb-3">Популярные рестораны</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-4"><div class="restaurant p-3 rounded-3"><strong>Pizza House</strong><span>Пицца · ★ 4.9 · 25–35 мин</span></div></div>
+        <div class="col-12 col-md-4"><div class="restaurant p-3 rounded-3"><strong>Burger Club</strong><span>Бургеры · ★ 4.8 · 20–30 мин</span></div></div>
+        <div class="col-12 col-md-4"><div class="restaurant p-3 rounded-3"><strong>Tokyo Sushi</strong><span>Суши · ★ 5.0 · 35–45 мин</span></div></div>
+      </div>
+    </section>
+
+    <!-- Корзина и доставка -->
+    <section class="container mb-5">
+      <div class="row g-4">
+        <div class="col-lg-6" id="cart">
+          <h2 class="h3 fw-bold mb-3">Корзина</h2>
+          <div class="card">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between"><span>Пицца «Маргарита» × 1</span><strong>590 ₽</strong></li>
+              <li class="list-group-item d-flex justify-content-between"><span>Бургер «Биг Чиз» × 1</span><strong>490 ₽</strong></li>
+              <li class="list-group-item d-flex justify-content-between"><span>Морс × 2</span><strong>180 ₽</strong></li>
+            </ul>
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <strong>Итого: 1 260 ₽</strong>
+              <button class="btn btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Оформить заказ</button>
+            </div>
           </div>
-          <p>Отличная кухня и приятная атмосфера. Обязательно вернёмся!</p>
-        </article>
-        <article class="review-card">
-          <div class="review-header">
-            <h4>Игорь М.</h4>
-            <div class="stars">★★★★★</div>
+        </div>
+        <div class="col-lg-6">
+          <h2 class="h3 fw-bold mb-3">Условия доставки</h2>
+          <div class="delivery-box p-4 rounded-3 h-100">
+            <p>🚴 Доставка занимает от 30 до 45 минут.</p>
+            <p>📍 Бесплатная доставка при заказе от 1 200 ₽.</p>
+            <p class="mb-0">💳 Оплата онлайн или курьеру при получении.</p>
           </div>
-          <p>Лучший стейк в городе. Прекрасное обслуживание!</p>
-        </article>
-        <article class="review-card">
-          <div class="review-header">
-            <h4>Екатерина Л.</h4>
-            <div class="stars">★★★★★</div>
-          </div>
-          <p>Уютное место для встреч с друзьями. Всё на высшем уровне!</p>
-        </article>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- 7. Подвал (Flexbox) -->
-  <footer class="footer" id="contacts">
-    <div class="footer__inner">
-      <div class="footer-brand">
-        <span>Gusto</span>
-      </div>
-      <div class="footer-nav">
-        <a href="#">Меню</a>
-        <a href="#">О нас</a>
-        <a href="#">События</a>
-        <a href="#">Контакты</a>
-      </div>
-      <div class="footer-contacts">
-        <p>Москва, ул. Примерная, 25</p>
-        <p>Ежедневно 12:00 – 23:00</p>
-        <p>+7 (495) 123-45-67</p>
-      </div>
-      <div class="footer-social">
-        <a href="#">VK</a>
-        <a href="#">TG</a>
-        <a href="#">IG</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 Gusto. Все права защищены.</p>
+  <!-- Подвал -->
+  <footer class="footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <strong>FoodGo</strong>
+      <span>Доставка вкусной еды каждый день</span>
+      <span>Телефон: +7 (900) 123-45-67</span>
     </div>
   </footer>
 
-  <script src="js/app.js"></script>
+  <!-- Демонстрационное модальное окно -->
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="infoModalLabel">Демонстрационный режим</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">Это учебный макет. Реальное добавление товаров и оформление заказов не предусмотрены.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-orange" data-bs-dismiss="modal">Понятно</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
