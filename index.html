@@ -52,19 +52,47 @@ nav a:hover::after{width:100%}
 .sound-toggle:hover{border-color:var(--lime);transform:scale(1.08)}
 .sound-toggle.muted{color:var(--muted)}
 
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:140px 6vw 80px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:
- radial-gradient(ellipse at 20% 30%,rgba(31,107,63,.45),transparent 55%),
- radial-gradient(ellipse at 80% 70%,rgba(255,122,47,.22),transparent 55%),
- url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2000') center/cover no-repeat;
- filter:brightness(.55) saturate(1.15);transform:scale(1.08);z-index:-2;animation:slowZoom 20s ease-in-out infinite alternate}
-@keyframes slowZoom{from{transform:scale(1.08)}to{transform:scale(1.18)}}
-.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,20,16,.65) 0%,rgba(11,20,16,.25) 40%,var(--bg) 100%)}
+/* ============ HERO: козёл целиком, без размытия ============ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:140px 6vw 80px;
+  overflow:hidden;
+  isolation:isolate;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:-2;
+  background-color:#050d08;
+  background-image:url('images/goat.webp');
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:contain;      /* всегда целиком */
+  filter:none;                  /* без размытия */
+  transform:none;               /* без увеличения */
+  animation:none;               /* без zoom */
+}
+/* мягкая подложка-заливка по бокам, чтобы contain смотрелся цельно */
+.hero-bg::before{
+  content:'';position:absolute;inset:-60px;
+  background-image:url('images/goat.webp');
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:cover;
+  filter:blur(34px) brightness(.32) saturate(1.1);
+  z-index:-1;opacity:.8;
+}
+/* лёгкая вуаль только для читаемости текста */
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,20,16,.45) 0%,rgba(11,20,16,.10) 45%,var(--bg) 100%);
+}
 .hero-inner{max-width:var(--max);margin:0 auto;width:100%;position:relative}
-.hero .tag{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid var(--line);border-radius:100px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:28px;background:rgba(155,225,93,.06)}
-.hero h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.95;font-weight:700;letter-spacing:-2px;max-width:14ch}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid var(--line);border-radius:100px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:28px;background:rgba(155,225,93,.08)}
+.hero h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.95;font-weight:700;letter-spacing:-2px;max-width:14ch;text-shadow:0 6px 30px rgba(0,0,0,.65)}
 .hero h1 em{font-style:italic;color:var(--lime);display:inline-block}
-.hero .sub{margin-top:28px;max-width:560px;color:var(--muted);font-size:1.05rem;font-weight:300}
+.hero .sub{margin-top:28px;max-width:560px;color:var(--cream);opacity:.85;font-size:1.05rem;font-weight:300;text-shadow:0 2px 16px rgba(0,0,0,.75)}
 .hero-cta{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
 .btn{padding:16px 34px;border-radius:100px;font-weight:600;font-size:.9rem;letter-spacing:.5px;transition:.35s;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:10px}
 .btn-primary{background:linear-gradient(135deg,var(--lime),var(--green));color:#06120b;box-shadow:0 10px 40px rgba(155,225,93,.28)}
@@ -262,9 +290,9 @@ h2.title span{color:var(--orange);font-style:italic}
   transition:transform .3s;
   position:relative;
 }
-.feed-face.fan1{background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=500&auto=format&fit=crop')}
-.feed-face.fan2{background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop')}
-.feed-face.fan3{background-image:url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=500&auto=format&fit=crop')}
+.feed-face.fan1{background-image:url('images/fan1.jpg')}
+.feed-face.fan2{background-image:url('images/fan2.jpg')}
+.feed-face.fan3{background-image:url('images/fan3.jpg')}
 .feed-face.eating{animation:chew .35s infinite alternate}
 @keyframes chew{from{transform:scale(1)}to{transform:scale(1.04) rotate(2deg)}}
 .mouth{
@@ -355,13 +383,38 @@ footer{padding:70px 6vw 40px;border-top:1px solid var(--line);background:linear-
   .fans-grid{grid-template-columns:1fr}
   .fan-picker{grid-template-columns:repeat(3,1fr)}
 }
+
+/* ===== HERO на планшетах/телефонах: картинка сверху целиком, текст под ней ===== */
 @media(max-width:760px){
   nav ul{position:fixed;top:0;right:-100%;width:78%;height:100vh;flex-direction:column;justify-content:center;align-items:center;gap:28px;background:rgba(11,20,16,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:.45s cubic-bezier(.2,.7,.2,1);border-left:1px solid var(--line)}
   nav ul.open{right:0}
   nav a{font-size:1rem}
   .burger{display:flex}
   section{padding:90px 6vw}
-  .hero{padding:120px 6vw 70px}
+  .hero{
+    padding:110px 6vw 60px;
+    min-height:auto;
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .hero-bg{
+    position:relative;
+    inset:auto;
+    z-index:0;
+    width:100%;
+    height:auto;
+    aspect-ratio:16/10;
+    background-size:contain;
+    background-position:center;
+    border-radius:18px;
+    overflow:hidden;
+    margin-bottom:22px;
+    background-color:#050d08;
+  }
+  .hero-bg::before{display:none}
+  .hero::after{display:none}
+  .hero-inner{z-index:1}
+  .hero h1{max-width:none}
   .scroll-hint{display:none}
   .sound-toggle{bottom:16px;right:16px;width:46px;height:46px;font-size:1.1rem}
   .fan-picker{grid-template-columns:1fr}
@@ -901,7 +954,6 @@ document.querySelectorAll('.tab').forEach(tab => {
 
 /* ============ COOKING v2 ============ */
 (function(){
-  /* ---------- FAN PICKER ---------- */
   const fanPicker = document.getElementById('fanPicker');
   const cookMenuWrap = document.getElementById('cookMenuWrap');
   const whoName = document.getElementById('whoName');
@@ -942,7 +994,6 @@ document.querySelectorAll('.tab').forEach(tab => {
     stopAll();
   });
 
-  /* ---------- STAGES ---------- */
   const stages = {
     jam: document.getElementById('stage-jam'),
     pie: document.getElementById('stage-pie'),
@@ -989,7 +1040,6 @@ document.querySelectorAll('.tab').forEach(tab => {
   document.querySelectorAll('[data-back]').forEach(btn => btn.addEventListener('click', showMenu));
   feedAgain.addEventListener('click', showMenu);
 
-  /* ---------- FEED ANIMATION ---------- */
   function feed(dish, msg, sub){
     Object.values(stages).forEach(s => s.classList.remove('active'));
     cookMenuWrap.style.display = 'none';
@@ -1076,7 +1126,6 @@ document.querySelectorAll('.tab').forEach(tab => {
     }, 2400);
   }
 
-  /* ---------- JAM ---------- */
   let jamCleanup = null;
   function jamInit(){
     if(jamCleanup) jamCleanup();
@@ -1261,7 +1310,6 @@ document.querySelectorAll('.tab').forEach(tab => {
     window._jamStop = stop;
   }
 
-  /* ---------- PIE (3-lane rhythm) ---------- */
   let pieCleanup = null;
   function pieInit(){
     if(pieCleanup) pieCleanup();
@@ -1401,7 +1449,6 @@ document.querySelectorAll('.tab').forEach(tab => {
     window._pieStop = stop;
   }
 
-  /* ---------- SMOOTHIE ---------- */
   let smoothieCleanup = null;
   function smoothieInit(){
     if(smoothieCleanup) smoothieCleanup();
