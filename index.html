@@ -1,257 +1,1685 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FoodGo — доставка еды</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinosperma erythrococcum — Tingletongue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1410;--bg2:#101d16;--green:#1f6b3f;--lime:#9be15d;
+  --orange:#ff7a2f;--red:#e63946;--cream:#f4f1e6;--muted:#8fa396;
+  --line:rgba(155,225,93,.18);--radius:22px;--max:1240px;
+  --shadow:0 30px 80px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'Manrope',sans-serif;overflow-x:hidden;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--lime),var(--orange),var(--red));z-index:9999;transition:width .1s linear}
+
+header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 6vw;display:flex;align-items:center;justify-content:space-between;transition:.4s}
+header.scrolled{background:rgba(11,20,16,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:12px 6vw;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;letter-spacing:.5px;z-index:1100}
+.logo .dot{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--lime),var(--green));box-shadow:0 0 18px var(--lime);animation:pulse 2.4s infinite ease-in-out}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.65}}
+nav ul{display:flex;gap:24px;list-style:none}
+nav a{font-size:.78rem;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);font-weight:600;position:relative;transition:.3s}
+nav a::after{content:'';position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--lime);transition:.35s}
+nav a:hover{color:var(--cream)}
+nav a:hover::after{width:100%}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;z-index:1100}
+.burger span{width:26px;height:2px;background:var(--cream);transition:.3s;border-radius:2px}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.sound-toggle{
+  position:fixed;bottom:22px;right:22px;z-index:2000;
+  width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--line);
+  background:rgba(11,20,16,.85);backdrop-filter:blur(10px);
+  color:var(--lime);font-size:1.3rem;cursor:pointer;
+  display:grid;place-items:center;transition:.3s;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.sound-toggle:hover{border-color:var(--lime);transform:scale(1.08)}
+.sound-toggle.muted{color:var(--muted)}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:140px 6vw 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:
+ radial-gradient(ellipse at 20% 30%,rgba(31,107,63,.45),transparent 55%),
+ radial-gradient(ellipse at 80% 70%,rgba(255,122,47,.22),transparent 55%),
+ url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2000') center/cover no-repeat;
+ filter:brightness(.55) saturate(1.15);transform:scale(1.08);z-index:-2;animation:slowZoom 20s ease-in-out infinite alternate}
+@keyframes slowZoom{from{transform:scale(1.08)}to{transform:scale(1.18)}}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,20,16,.65) 0%,rgba(11,20,16,.25) 40%,var(--bg) 100%)}
+.hero-inner{max-width:var(--max);margin:0 auto;width:100%;position:relative}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid var(--line);border-radius:100px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:28px;background:rgba(155,225,93,.06)}
+.hero h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.95;font-weight:700;letter-spacing:-2px;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--lime);display:inline-block}
+.hero .sub{margin-top:28px;max-width:560px;color:var(--muted);font-size:1.05rem;font-weight:300}
+.hero-cta{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+.btn{padding:16px 34px;border-radius:100px;font-weight:600;font-size:.9rem;letter-spacing:.5px;transition:.35s;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:10px}
+.btn-primary{background:linear-gradient(135deg,var(--lime),var(--green));color:#06120b;box-shadow:0 10px 40px rgba(155,225,93,.28)}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(155,225,93,.45)}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(244,241,230,.25)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.scroll-hint .line{width:1px;height:48px;background:linear-gradient(var(--lime),transparent);animation:scrollLine 2s infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+section{padding:120px 6vw;position:relative}
+.container{max-width:var(--max);margin:0 auto}
+.section-label{display:flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--lime);margin-bottom:24px;font-weight:600}
+.section-label::before{content:'';width:36px;height:1px;background:var(--lime)}
+h2.title{font-size:clamp(2.2rem,5.5vw,4.2rem);line-height:1.05;letter-spacing:-1px;font-weight:700;max-width:18ch;margin-bottom:28px}
+h2.title span{color:var(--orange);font-style:italic}
+.reveal{opacity:0;transform:translateY(40px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.about-text p{color:var(--muted);font-size:1.05rem;margin-bottom:20px;font-weight:300}
+.about-text strong{color:var(--cream);font-weight:600}
+.about-image{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:url('https://static.questionai.com/resource%2Fknowledge%2Fdinosperma_pid_0.jpg') center/cover no-repeat;box-shadow:var(--shadow)}
+.about-image::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(11,20,16,.85))}
+.about-image .caption{position:absolute;bottom:24px;left:24px;right:24px;z-index:2;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--cream)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:80px}
+.stat{padding:32px 24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(155,225,93,.05),transparent);transition:.4s}
+.stat:hover{transform:translateY(-8px);border-color:var(--lime);background:rgba(155,225,93,.08)}
+.stat .num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--lime);line-height:1}
+.stat .num small{font-size:1.1rem;color:var(--muted);font-weight:400}
+.stat .lbl{font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:10px}
+
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.tab{padding:12px 26px;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:.85rem;font-weight:600;letter-spacing:.5px;transition:.3s}
+.tab:hover{color:var(--cream);border-color:var(--lime)}
+.tab.active{background:var(--lime);color:#06120b;border-color:var(--lime)}
+.tab-panel{display:none;animation:fadeUp .5s ease}
+.tab-panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.desc-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.desc-text p{color:var(--muted);margin-bottom:18px;font-weight:300;font-size:1.02rem}
+.desc-text .hl{color:var(--lime);font-weight:600}
+.desc-image{border-radius:var(--radius);overflow:hidden;aspect-ratio:16/11;background:url('https://static.questionai.com/resource%2Fknowledge%2Fdinosperma_pid_1.jpg') center/cover no-repeat;box-shadow:var(--shadow)}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:20px}
+.card{padding:38px 30px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);transition:.45s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:-60%;right:-40%;width:200px;height:200px;background:radial-gradient(circle,rgba(155,225,93,.18),transparent 70%);opacity:0;transition:.5s}
+.card:hover{transform:translateY(-10px);border-color:rgba(155,225,93,.5)}
+.card:hover::before{opacity:1}
+.card .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(155,225,93,.1);border:1px solid var(--line);font-size:1.5rem;margin-bottom:22px}
+.card h3{font-size:1.5rem;margin-bottom:12px;font-weight:600}
+.card p{color:var(--muted);font-size:.92rem;font-weight:300}
+
+.timeline{position:relative;padding-left:36px;margin-top:50px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--lime),var(--orange),transparent)}
+.tl-item{position:relative;padding-bottom:52px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--lime);box-shadow:0 0 0 6px rgba(155,225,93,.1)}
+.tl-item .year{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--orange);font-weight:700;line-height:1;margin-bottom:8px}
+.tl-item h4{font-size:1.25rem;margin-bottom:10px;font-weight:600}
+.tl-item p{color:var(--muted);font-size:.95rem;font-weight:300;max-width:640px}
+.tl-item .latin{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--lime);font-size:1.1rem}
+
+.dist-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.dist-image{border-radius:var(--radius);overflow:hidden;aspect-ratio:5/4;background:url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1200') center/cover no-repeat;box-shadow:var(--shadow)}
+.dist-list{list-style:none;margin-top:26px}
+.dist-list li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.dist-list li:last-child{border-bottom:none}
+.dist-list .mark{width:10px;height:10px;border-radius:50%;background:var(--lime);margin-top:8px;flex-shrink:0;box-shadow:0 0 12px var(--lime)}
+.dist-list .k{font-weight:600;color:var(--cream);font-size:.95rem}
+.dist-list .v{color:var(--muted);font-size:.9rem;font-weight:300}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.g-item{border-radius:18px;overflow:hidden;aspect-ratio:1;position:relative;cursor:pointer;transition:.5s;background-size:cover;background-position:center}
+.g-item:nth-child(1){background-image:url('https://static.questionai.com/resource%2Fknowledge%2Fdinosperma_pid_0.jpg')}
+.g-item:nth-child(2){background-image:url('https://static.questionai.com/resource%2Fknowledge%2Fdinosperma_pid_2.jpg')}
+.g-item:nth-child(3){background-image:url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=800')}
+.g-item:nth-child(4){background-image:url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=800')}
+.g-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(11,20,16,.9));opacity:0;transition:.4s}
+.g-item:hover{transform:scale(1.04)}
+.g-item:hover::after{opacity:1}
+.g-item .gcap{position:absolute;bottom:16px;left:18px;z-index:2;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;opacity:0;transition:.4s;transform:translateY(10px)}
+.g-item:hover .gcap{opacity:1;transform:none}
+
+/* ============ FANS ============ */
+.fans-section{background:radial-gradient(ellipse at 50% 0%,rgba(255,122,47,.1),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(31,107,63,.18),transparent 55%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:20px}
+.fan-card{border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));transition:.45s;cursor:pointer}
+.fan-card:hover{transform:translateY(-10px);border-color:var(--lime);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.fan-photo{aspect-ratio:1;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--green),var(--bg2));display:grid;place-items:center}
+.fan-photo-1{background-image:url('images/fan1.jpg');background-size:cover;background-position:center}
+.fan-photo-2{background-image:url('images/fan2.jpg');background-size:cover;background-position:center}
+.fan-photo-3{background-image:url('images/fan3.jpg');background-size:cover;background-position:center}
+.fan-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,20,16,.95))}
+.fan-name{position:absolute;bottom:20px;left:22px;right:22px;z-index:2;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;letter-spacing:.5px;color:var(--cream);text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.fan-name em{color:var(--lime);font-style:italic}
+.fan-badge{position:absolute;top:16px;left:16px;z-index:2;padding:6px 14px;border-radius:100px;background:rgba(155,225,93,.15);border:1px solid var(--line);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--lime);font-weight:700;backdrop-filter:blur(6px)}
+.fan-role{padding:18px 22px;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;border-top:1px solid var(--line)}
+
+/* ============ COOKING v2 ============ */
+.cook-section{background:radial-gradient(ellipse at 80% 10%,rgba(255,122,47,.12),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(31,107,63,.18),transparent 55%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cook-wrap{max-width:1000px;margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,40px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+
+.fan-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.picker-card{
+  position:relative;border-radius:20px;overflow:hidden;
+  border:2px solid var(--line);cursor:pointer;transition:.35s;
+  aspect-ratio:3/4;background:#122;
+}
+.picker-card.selected{border-color:var(--lime);box-shadow:0 0 0 4px rgba(155,225,93,.15),0 20px 50px rgba(0,0,0,.5);transform:translateY(-6px)}
+.picker-card .p-photo{position:absolute;inset:0;background-size:cover;background-position:center;transition:.5s}
+.picker-card:hover .p-photo{transform:scale(1.06)}
+.picker-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(11,20,16,.95))}
+.picker-card .p-name{position:absolute;bottom:14px;left:16px;right:16px;z-index:2;font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700}
+.picker-card .p-role{position:absolute;bottom:0;left:16px;right:16px;z-index:2;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime);font-weight:700;transform:translateY(-44px)}
+.picker-card .p-check{position:absolute;top:12px;right:12px;z-index:2;width:30px;height:30px;border-radius:50%;background:rgba(11,20,16,.7);border:1px solid var(--line);display:grid;place-items:center;color:var(--lime);font-size:.9rem;opacity:0;transition:.3s}
+.picker-card.selected .p-check{opacity:1;background:var(--lime);color:#06120b}
+.p-pick-1 .p-photo{background-image:url('images/fan1.jpg')}
+.p-pick-2 .p-photo{background-image:url('images/fan2.jpg')}
+.p-pick-3 .p-photo{background-image:url('images/fan3.jpg')}
+
+.picker-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}
+.picker-hint{color:var(--muted);font-size:.82rem;font-weight:300}
+.picker-hint b{color:var(--lime)}
+
+.cook-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dish-card{padding:26px 22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);cursor:pointer;transition:.4s;text-align:left;color:var(--cream);position:relative;overflow:hidden}
+.dish-card::before{content:'';position:absolute;top:-50%;right:-30%;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(155,225,93,.18),transparent 70%);opacity:0;transition:.4s}
+.dish-card:hover{transform:translateY(-8px);border-color:var(--lime)}
+.dish-card:hover::before{opacity:1}
+.dish-card .emoji{font-size:2.4rem;margin-bottom:14px}
+.dish-card h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:8px;font-weight:700}
+.dish-card p{color:var(--muted);font-size:.82rem;font-weight:300}
+
+.cook-stage{display:none}
+.cook-stage.active{display:block;animation:fadeUp .4s ease}
+.cook-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.cook-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700}
+.cook-title em{color:var(--lime);font-style:italic}
+.cook-back{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:100px;padding:8px 18px;font-size:.78rem;cursor:pointer;transition:.3s}
+.cook-back:hover{color:var(--cream);border-color:var(--lime)}
+
+.g-hud{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.g-stat{font-size:.8rem;font-weight:700;letter-spacing:1px;color:var(--lime)}
+.g-stat span{color:var(--cream)}
+.g-combo{font-size:.8rem;font-weight:700;color:var(--orange);letter-spacing:1px;min-height:18px}
+.g-bar{height:8px;border-radius:100px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:16px}
+.g-bar-fill{height:100%;width:0%;border-radius:100px;background:linear-gradient(90deg,var(--lime),var(--orange));transition:width .3s}
+
+.cook-canvas-holder{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(255,122,47,.15),rgba(11,20,16,.95) 70%)}
+#jamCanvas,#smoothieCanvas{display:block;width:100%;height:auto;touch-action:none}
+.cook-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:rgba(11,20,16,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:.4s}
+.cook-overlay.hidden{opacity:0;pointer-events:none}
+.cook-overlay h3{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:700}
+.cook-overlay h3 em{color:var(--lime);font-style:italic}
+.cook-overlay p{color:var(--muted);max-width:440px;font-size:.9rem;font-weight:300}
+
+.rhythm-wrap{display:block}
+.rhythm-stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(255,122,47,.15),rgba(11,20,16,.95) 70%);padding:22px}
+.pie-track{position:relative;height:150px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);overflow:hidden}
+.pie-lane{position:absolute;top:0;bottom:0;width:33.333%;border-right:1px dashed rgba(155,225,93,.12)}
+.pie-lane:last-child{border-right:none}
+.pie-lane .lane-label{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:1.3rem;opacity:.5}
+.pie-hit-zone{position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(180deg,transparent,rgba(155,225,93,.25));border-top:2px solid var(--lime)}
+.pie-note{position:absolute;width:64px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1.2rem;background:linear-gradient(180deg,#ffb066,#ff7a2f);box-shadow:0 6px 18px rgba(255,122,47,.4);transform:translateX(-50%);will-change:top}
+.pie-note.hit{animation:noteHit .35s ease forwards}
+@keyframes noteHit{to{transform:translateX(-50%) scale(1.6);opacity:0}}
+.pie-feedback{text-align:center;font-size:1rem;font-weight:700;min-height:28px;margin-top:14px;color:var(--lime);letter-spacing:.5px}
+.pie-keys{display:flex;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.pie-key{width:86px;height:54px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cream);font-size:.8rem;font-weight:700;letter-spacing:1px;cursor:pointer;transition:.2s;display:grid;place-items:center}
+.pie-key:hover{border-color:var(--lime);background:rgba(155,225,93,.1)}
+.pie-key:active{transform:scale(.95)}
+.pie-key.pressed{background:var(--lime);color:#06120b;border-color:var(--lime)}
+
+.seq-target{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 18px}
+.seq-target .slot{width:60px;height:60px;border-radius:16px;border:2px dashed var(--line);display:grid;place-items:center;font-size:1.5rem;transition:.3s}
+.seq-target .slot.done{border-style:solid;border-color:var(--lime);background:rgba(155,225,93,.15);transform:scale(1.05)}
+.seq-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.seq-btn{width:80px;height:80px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:1.8rem;cursor:pointer;transition:.3s;display:grid;place-items:center;position:relative}
+.seq-btn:hover{border-color:var(--lime);transform:translateY(-4px)}
+.seq-btn:active{transform:scale(.94)}
+.seq-btn.wrong{animation:shake .4s ease;border-color:var(--red)}
+.seq-btn.disabled{opacity:.4;pointer-events:none}
+
+.feed-screen{display:none;text-align:center;padding:20px 0}
+.feed-screen.show{display:block;animation:fadeUp .5s ease}
+.feed-stage{display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
+.feed-person{position:relative;width:220px;height:220px;margin-bottom:6px}
+.feed-face{
+  width:220px;height:220px;border-radius:50%;overflow:hidden;
+  border:4px solid var(--lime);
+  box-shadow:0 0 0 10px rgba(155,225,93,.12),0 24px 60px rgba(0,0,0,.55);
+  background:center/cover no-repeat;
+  transition:transform .3s;
+  position:relative;
+}
+.feed-face.fan1{background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=500&auto=format&fit=crop')}
+.feed-face.fan2{background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop')}
+.feed-face.fan3{background-image:url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=500&auto=format&fit=crop')}
+.feed-face.eating{animation:chew .35s infinite alternate}
+@keyframes chew{from{transform:scale(1)}to{transform:scale(1.04) rotate(2deg)}}
+.mouth{
+  position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+  width:46px;height:18px;border-radius:0 0 40px 40px;
+  background:#1a0d0d;border:2px solid rgba(255,255,255,.25);
+  transition:.18s;
+  z-index:3;
+}
+.mouth.open{height:42px;width:56px;border-radius:0 0 50px 50px;background:#3a1515}
+.feed-person::after{
+  content:'';position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);
+  width:150px;height:70px;border-radius:50% 50% 0 0;
+  background:linear-gradient(180deg,var(--green),var(--bg2));
+  z-index:-1;
+}
+.feed-dish-fly{
+  position:fixed;z-index:3000;font-size:3rem;pointer-events:none;
+  transition:all .9s cubic-bezier(.5,-0.4,.6,1.4);
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));
+}
+.feed-dish{font-size:4rem;transition:.5s;opacity:0;transform:translateY(20px)}
+.feed-dish.show{opacity:1;transform:none}
+.feed-msg{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;max-width:480px}
+.feed-msg em{color:var(--lime);font-style:italic}
+.feed-sub{color:var(--muted);font-size:.92rem;font-weight:300;max-width:480px;margin:0 auto}
+.feed-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.feed-satiety{width:min(340px,80vw);height:10px;border-radius:100px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+.feed-satiety-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--lime),var(--orange));border-radius:100px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.crumb{position:fixed;z-index:3001;pointer-events:none;border-radius:50%}
+.hearts{position:fixed;z-index:3001;pointer-events:none;font-size:1.5rem;animation:heartUp 1.4s ease forwards}
+@keyframes heartUp{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-80px) scale(1.2)}}
+
+/* QUIZ */
+.quiz-section{background:radial-gradient(ellipse at 15% 20%,rgba(31,107,63,.22),transparent 55%),radial-gradient(ellipse at 85% 80%,rgba(255,122,47,.14),transparent 55%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quiz-wrap{max-width:820px;margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:28px;padding:clamp(28px,5vw,56px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.quiz-wrap::before{content:'';position:absolute;top:-120px;right:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(155,225,93,.14),transparent 70%);pointer-events:none}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.quiz-step{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--lime);font-weight:600}
+.quiz-score{font-size:.8rem;color:var(--muted);font-weight:600;padding:6px 16px;border:1px solid var(--line);border-radius:100px}
+.quiz-bar{height:6px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden;margin-bottom:34px}
+.quiz-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--lime),var(--orange));border-radius:100px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.quiz-q{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3.5vw,2.2rem);line-height:1.2;font-weight:600;margin-bottom:30px;animation:fadeUp .4s ease}
+.quiz-options{display:grid;gap:12px}
+.quiz-opt{text-align:left;padding:18px 24px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--cream);cursor:pointer;font-size:.95rem;font-weight:500;transition:.3s;position:relative;overflow:hidden;display:flex;align-items:center;gap:14px}
+.quiz-opt::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(155,225,93,.12);transition:.35s;z-index:0}
+.quiz-opt span{position:relative;z-index:1}
+.quiz-opt .key{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);font-size:.75rem;font-weight:700;color:var(--lime);flex-shrink:0;position:relative;z-index:1;transition:.3s}
+.quiz-opt:hover:not(.disabled){border-color:var(--lime);transform:translateX(6px)}
+.quiz-opt:hover:not(.disabled)::before{width:100%}
+.quiz-opt.correct{border-color:var(--lime);background:rgba(155,225,93,.15);box-shadow:0 0 0 1px var(--lime),0 10px 30px rgba(155,225,93,.2)}
+.quiz-opt.correct .key{background:var(--lime);color:#06120b;border-color:var(--lime)}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(230,57,70,.12);animation:shake .4s ease}
+.quiz-opt.wrong .key{background:var(--red);color:#fff;border-color:var(--red)}
+.quiz-opt.disabled{cursor:default;opacity:.85}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.quiz-feedback{margin-top:24px;padding:18px 22px;border-radius:14px;background:rgba(155,225,93,.08);border-left:3px solid var(--lime);font-size:.9rem;color:var(--muted);font-weight:300;animation:fadeUp .4s ease}
+.quiz-feedback b{color:var(--cream);font-weight:600}
+.quiz-next{margin-top:26px;display:none;justify-content:flex-end}
+.quiz-next.show{display:flex}
+.quiz-result{display:none;text-align:center;animation:fadeUp .6s ease}
+.quiz-result.show{display:block}
+.quiz-result .ring{width:150px;height:150px;margin:0 auto 30px;position:relative}
+.quiz-result .ring svg{transform:rotate(-90deg)}
+.quiz-result .ring .bg{stroke:rgba(255,255,255,.08)}
+.quiz-result .ring .fg{stroke:var(--lime);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 10px rgba(155,225,93,.6))}
+.quiz-result .ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--lime)}
+.quiz-result h3{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:14px;font-weight:700}
+.quiz-result h3 em{color:var(--orange);font-style:italic}
+.quiz-result p{color:var(--muted);max-width:460px;margin:0 auto 30px;font-weight:300}
+
+footer{padding:70px 6vw 40px;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(31,107,63,.06))}
+.footer-inner{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700}
+.footer-brand em{color:var(--lime);font-style:italic}
+.footer-col h5{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;font-weight:600}
+.footer-col a{display:block;color:var(--muted);font-size:.9rem;margin-bottom:10px;transition:.3s}
+.footer-col a:hover{color:var(--lime)}
+.footer-bottom{max-width:var(--max);margin:50px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--muted)}
+
+@media(max-width:980px){
+  .about-grid,.desc-grid,.dist-grid{grid-template-columns:1fr;gap:40px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .features{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .about-image{aspect-ratio:16/10}
+  .cook-menu{grid-template-columns:1fr}
+  .fans-grid{grid-template-columns:1fr}
+  .fan-picker{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px){
+  nav ul{position:fixed;top:0;right:-100%;width:78%;height:100vh;flex-direction:column;justify-content:center;align-items:center;gap:28px;background:rgba(11,20,16,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:.45s cubic-bezier(.2,.7,.2,1);border-left:1px solid var(--line)}
+  nav ul.open{right:0}
+  nav a{font-size:1rem}
+  .burger{display:flex}
+  section{padding:90px 6vw}
+  .hero{padding:120px 6vw 70px}
+  .scroll-hint{display:none}
+  .sound-toggle{bottom:16px;right:16px;width:46px;height:46px;font-size:1.1rem}
+  .fan-picker{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+  .quiz-opt{padding:16px 18px;font-size:.88rem}
+  .seq-btn{width:64px;height:64px;font-size:1.5rem}
+  .seq-target .slot{width:48px;height:48px;font-size:1.2rem}
+  .feed-person,.feed-face{width:160px;height:160px}
+  .pie-key{width:64px;height:46px;font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <!-- Шапка сайта -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-    <div class="container">
-      <a class="navbar-brand fw-bold text-orange" href="#">FoodGo</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-              aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menu">
-        <div class="ms-lg-4 my-3 my-lg-0">
-          <small class="text-secondary d-block">Адрес доставки</small>
-          <strong>ул. Ленина, 10</strong>
-        </div>
-        <form class="d-flex my-3 my-lg-0 ms-lg-auto me-lg-3" role="search">
-          <input class="form-control" type="search" placeholder="Найти блюдо" aria-label="Поиск блюд">
-        </form>
-        <button class="btn btn-outline-secondary me-2" type="button">♡ Избранное</button>
-        <a class="btn btn-orange" href="#cart">Корзина</a>
-      </div>
-    </div>
+
+<div id="progress"></div>
+<button class="sound-toggle" id="soundToggle" title="Звук вкл/выкл">🔊</button>
+
+<header id="header">
+  <div class="logo"><span class="dot"></span>Dinosperma</div>
+  <nav>
+    <ul id="navList">
+      <li><a href="#about">О растении</a></li>
+      <li><a href="#description">Описание</a></li>
+      <li><a href="#taxonomy">Таксономия</a></li>
+      <li><a href="#distribution">Ареал</a></li>
+      <li><a href="#fans">Фанаты</a></li>
+      <li><a href="#cooking">Кухня</a></li>
+      <li><a href="#quiz">Викторина</a></li>
+    </ul>
   </nav>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</header>
 
-  <main>
-    <!-- Рекламный баннер -->
-    <section class="container my-4">
-      <div class="promo-banner p-4 p-md-5 rounded-3">
-        <div class="row align-items-center">
-          <div class="col-md-7">
-            <span class="badge text-bg-warning mb-2">Доставка от 30 минут</span>
-            <h1 class="display-5 fw-bold">Вкусная еда<br>с доставкой домой</h1>
-            <p class="mb-4">Выбирайте любимые блюда из меню и заказывайте онлайн.</p>
-            <a href="#dishes" class="btn btn-orange btn-lg">Выбрать блюда</a>
-          </div>
-          <div class="col-md-5 mt-4 mt-md-0">
-            <img class="img-fluid rounded-3 promo-image"
-                 src="images/calamari.jpg"
-                 alt="Кальмары">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Категории -->
-    <section class="container mb-5">
-      <h2 class="h3 fw-bold mb-3">Категории</h2>
-      <div class="row g-2">
-        <div class="col-6 col-sm-4 col-lg"><a class="category btn btn-light w-100" href="#dishes">🍕 Пицца</a></div>
-        <div class="col-6 col-sm-4 col-lg"><a class="category btn btn-light w-100" href="#dishes">🍔 Бургеры</a></div>
-        <div class="col-6 col-sm-4 col-lg"><a class="category btn btn-light w-100" href="#dishes">🍣 Суши</a></div>
-        <div class="col-6 col-sm-4 col-lg"><a class="category btn btn-light w-100" href="#dishes">🥗 Салаты</a></div>
-        <div class="col-6 col-sm-4 col-lg"><a class="category btn btn-light w-100" href="#dishes">🍰 Десерты</a></div>
-      </div>
-    </section>
-
-    <!-- Популярные блюда -->
-    <section class="container mb-5" id="dishes">
-      <h2 class="h3 fw-bold mb-3">Популярные блюда</h2>
-      <div class="row g-3">
-        <div class="col-12 col-sm-6 col-lg-4">
-          <article class="card h-100">
-            <img class="card-img-top dish-image" src="images/calamari.jpg" alt="Кальмары">
-            <div class="card-body">
-              <span class="badge text-bg-warning">Хит</span>
-              <div class="small text-secondary mt-2">★ 4.9 · 300 г</div>
-              <h3 class="h5 mt-2">Кальмары</h3>
-              <p class="small text-secondary">Обжаренные кальмары с овощами и зеленью.</p>
-              <div class="d-flex justify-content-between align-items-center">
-                <strong>690 ₽</strong>
-                <button class="btn btn-sm btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Добавить</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-4">
-          <article class="card h-100">
-            <img class="card-img-top dish-image" src="images/caprese.jpg" alt="Капрезе">
-            <div class="card-body">
-              <span class="badge text-bg-success">Популярное</span>
-              <div class="small text-secondary mt-2">★ 4.8 · 250 г</div>
-              <h3 class="h5 mt-2">Капрезе</h3>
-              <p class="small text-secondary">Томаты, моцарелла, базилик и соус песто.</p>
-              <div class="d-flex justify-content-between align-items-center">
-                <strong>490 ₽</strong>
-                <button class="btn btn-sm btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Добавить</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-4">
-          <article class="card h-100">
-            <img class="card-img-top dish-image" src="images/panna-cotta.jpg" alt="Панна-котта">
-            <div class="card-body">
-              <span class="badge text-bg-danger">−10%</span>
-              <div class="small text-secondary mt-2">★ 5.0 · 200 г</div>
-              <h3 class="h5 mt-2">Панна-котта</h3>
-              <p class="small text-secondary">Нежный сливочный десерт с ягодным соусом.</p>
-              <div class="d-flex justify-content-between align-items-center">
-                <strong>390 ₽</strong>
-                <button class="btn btn-sm btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Добавить</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-4">
-          <article class="card h-100">
-            <img class="card-img-top dish-image" src="images/pasta.jpg" alt="Паста">
-            <div class="card-body">
-              <span class="badge text-bg-secondary">Сытное</span>
-              <div class="small text-secondary mt-2">★ 4.7 · 350 г</div>
-              <h3 class="h5 mt-2">Паста</h3>
-              <p class="small text-secondary">Итальянская паста с сыром пармезан и травами.</p>
-              <div class="d-flex justify-content-between align-items-center">
-                <strong>550 ₽</strong>
-                <button class="btn btn-sm btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Добавить</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-4">
-          <article class="card h-100">
-            <img class="card-img-top dish-image" src="images/pizza.jpg" alt="Пицца">
-            <div class="card-body">
-              <span class="badge text-bg-warning">Хит</span>
-              <div class="small text-secondary mt-2">★ 4.9 · 450 г</div>
-              <h3 class="h5 mt-2">Пицца</h3>
-              <p class="small text-secondary">Тонкое тесто, моцарелла, томатный соус и базилик.</p>
-              <div class="d-flex justify-content-between align-items-center">
-                <strong>590 ₽</strong>
-                <button class="btn btn-sm btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Добавить</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-4">
-          <article class="card h-100">
-            <img class="card-img-top dish-image" src="images/tiramisu.jpg" alt="Тирамису">
-            <div class="card-body">
-              <span class="badge text-bg-danger">−15%</span>
-              <div class="small text-secondary mt-2">★ 5.0 · 220 г</div>
-              <h3 class="h5 mt-2">Тирамису</h3>
-              <p class="small text-secondary">Классический десерт с маскарпоне и какао.</p>
-              <div class="d-flex justify-content-between align-items-center">
-                <strong>450 ₽</strong>
-                <button class="btn btn-sm btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Добавить</button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Подборки и предложения -->
-    <section class="container mb-5" id="offers">
-      <h2 class="h3 fw-bold mb-3">Популярные предложения</h2>
-      <div class="row g-3">
-        <div class="col-md-6">
-          <div class="offer-box h-100 p-4 rounded-3">
-            <span class="badge text-bg-warning">Комбо</span>
-            <h3 class="h4 mt-2">Обед для двоих</h3>
-            <p>Две пиццы и два напитка по специальной цене.</p>
-            <strong>от 1 190 ₽</strong>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="offer-box offer-box-light h-100 p-4 rounded-3">
-            <span class="badge text-bg-danger">−20%</span>
-            <h3 class="h4 mt-2">Скидка на десерты</h3>
-            <p>Добавьте к заказу что-нибудь сладкое.</p>
-            <strong>от 190 ₽</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Рестораны -->
-    <section class="container mb-5" id="restaurants">
-      <h2 class="h3 fw-bold mb-3">Популярные рестораны</h2>
-      <div class="row g-3">
-        <div class="col-12 col-md-4"><div class="restaurant p-3 rounded-3"><strong>Pizza House</strong><span>Пицца · ★ 4.9 · 25–35 мин</span></div></div>
-        <div class="col-12 col-md-4"><div class="restaurant p-3 rounded-3"><strong>Burger Club</strong><span>Бургеры · ★ 4.8 · 20–30 мин</span></div></div>
-        <div class="col-12 col-md-4"><div class="restaurant p-3 rounded-3"><strong>Tokyo Sushi</strong><span>Суши · ★ 5.0 · 35–45 мин</span></div></div>
-      </div>
-    </section>
-
-    <!-- Корзина и доставка -->
-    <section class="container mb-5">
-      <div class="row g-4">
-        <div class="col-lg-6" id="cart">
-          <h2 class="h3 fw-bold mb-3">Корзина</h2>
-          <div class="card">
-            <ul class="list-group list-group-flush">
-              <li class="list-group-item d-flex justify-content-between"><span>Пицца «Маргарита» × 1</span><strong>590 ₽</strong></li>
-              <li class="list-group-item d-flex justify-content-between"><span>Бургер «Биг Чиз» × 1</span><strong>490 ₽</strong></li>
-              <li class="list-group-item d-flex justify-content-between"><span>Морс × 2</span><strong>180 ₽</strong></li>
-            </ul>
-            <div class="card-body d-flex justify-content-between align-items-center">
-              <strong>Итого: 1 260 ₽</strong>
-              <button class="btn btn-orange" data-bs-toggle="modal" data-bs-target="#infoModal">Оформить заказ</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <h2 class="h3 fw-bold mb-3">Условия доставки</h2>
-          <div class="delivery-box p-4 rounded-3 h-100">
-            <p>🚴 Доставка занимает от 30 до 45 минут.</p>
-            <p>📍 Бесплатная доставка при заказе от 1 200 ₽.</p>
-            <p class="mb-0">💳 Оплата онлайн или курьеру при получении.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Подвал -->
-  <footer class="footer py-4">
-    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
-      <strong>FoodGo</strong>
-      <span>Доставка вкусной еды каждый день</span>
-      <span>Телефон: +7 (900) 123-45-67</span>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <span class="tag">● Эндемик северо-восточной Австралии</span>
+    <h1>Dinosperma <em>erythrococcum</em></h1>
+    <p class="sub">Tingletongue, clubwood или nutmeg — единственный вид рода Dinosperma. Дерево с тройчатыми листьями, белыми цветами и яркими оранжево-красными плодами.</p>
+    <div class="hero-cta">
+      <a href="#about" class="btn btn-primary">Изучить растение →</a>
+      <a href="#cooking" class="btn btn-ghost">Кухня Dinosperma 🍓</a>
     </div>
-  </footer>
+  </div>
+  <div class="scroll-hint"><span>Скролл</span><div class="line"></div></div>
+</section>
 
-  <!-- Демонстрационное модальное окно -->
-  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5" id="infoModalLabel">Демонстрационный режим</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+<section id="about">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <div class="section-label">О растении</div>
+        <h2 class="title">Дерево, скрытое в <span>дождевых лесах</span></h2>
+        <p><strong>Dinosperma erythrococcum</strong> — вид растений из рода Dinosperma, единственный представитель которого известен под народными названиями <strong>tingletongue</strong>, <strong>clubwood</strong> и <strong>nutmeg</strong>.</p>
+        <p>Это дерево с тройчатыми листьями, расположенными супротивно, ланцетными или продолговатыми листочками и метёлками мелких белых цветов. Позже образуются ярко-оранжевые или красные слегка мясистые листовки с блестящими сине-чёрными семенами.</p>
+        <p>Эндемик <strong>северо-восточной Австралии</strong> — от национального парка Кутини-Паяму в Квинсленде до верховьев рек Кларенс и Ричмонд в Новом Южном Уэльсе.</p>
+      </div>
+      <div class="about-image"><div class="caption">Dinosperma erythrococcum в естественной среде</div></div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="num">23<small> м</small></div><div class="lbl">Высота дерева</div></div>
+      <div class="stat"><div class="num">100<small> мм</small></div><div class="lbl">Длина листочка</div></div>
+      <div class="stat"><div class="num">8</div><div class="lbl">Тычинок в цветке</div></div>
+      <div class="stat"><div class="num">1000<small> м</small></div><div class="lbl">Высота над уровнем моря</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="description">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Морфология</div>
+      <h2 class="title">Описание <span>вида</span></h2>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab active" data-tab="t1">Листья</button>
+      <button class="tab" data-tab="t2">Цветы</button>
+      <button class="tab" data-tab="t3">Плоды и семена</button>
+    </div>
+    <div class="reveal">
+      <div class="tab-panel active" id="t1">
+        <div class="desc-grid">
+          <div class="desc-text">
+            <p>Листья преимущественно <span class="hl">тройчатые</span>, расположены супротивными парами на черешке длиной 10–30 мм.</p>
+            <p>Листочки ланцетные или продолговатые, <span class="hl">23–100 мм</span> в длину и 10–30 мм в ширину. Боковые листочки — на черешочках до 7 мм, концевой — на черешочке 1,5–20 мм.</p>
+            <p>На листьях заметны, но рассеяны <span class="hl">масляные желёзки</span>.</p>
+          </div>
+          <div class="desc-image"></div>
         </div>
-        <div class="modal-body">Это учебный макет. Реальное добавление товаров и оформление заказов не предусмотрены.</div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-orange" data-bs-dismiss="modal">Понятно</button>
+      </div>
+      <div class="tab-panel" id="t2">
+        <div class="desc-grid">
+          <div class="desc-text">
+            <p>Цветы собраны в <span class="hl">метёлки</span> длиной 35–90 мм.</p>
+            <p>Чашелистики около 1 мм, белые лепестки около 3 мм. В цветке <span class="hl">восемь тычинок</span> примерно той же длины, что и лепестки.</p>
+            <p>Цветение приходится преимущественно на <span class="hl">весну — начало лета</span>.</p>
+          </div>
+          <div class="desc-image" style="background-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1200')"></div>
         </div>
+      </div>
+      <div class="tab-panel" id="t3">
+        <div class="desc-grid">
+          <div class="desc-text">
+            <p>Плод — эллиптическая, оранжево-красная, слегка мясистая <span class="hl">листовка</span> длиной 6–8,5 мм.</p>
+            <p>Семена <span class="hl">блестящие, чёрные или сине-чёрные</span>.</p>
+            <p>Именно яркий цвет плодов и дал видовой эпитет <em>erythrococcum</em> («красноплодный»).</p>
+          </div>
+          <div class="desc-image" style="background-image:url('https://images.unsplash.com/photo-1502741224143-90386d7f8c82?q=80&w=1200')"></div>
+        </div>
+      </div>
+    </div>
+    <div class="features reveal" style="margin-top:70px">
+      <div class="card"><div class="ico">🌿</div><h3>Тройчатые листья</h3><p>Супротивные пары сложных листьев с масляными желёзками и ланцетными листочками.</p></div>
+      <div class="card"><div class="ico">🌸</div><h3>Белые цветы</h3><p>Метёлки 35–90 мм, лепестки около 3 мм, восемь тычинок. Цветение весной и в начале лета.</p></div>
+      <div class="card"><div class="ico">🔴</div><h3>Яркие плоды</h3><p>Оранжево-красные слегка мясистые листовки 6–8,5 мм с блестящими сине-чёрными семенами.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="taxonomy">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">История названия</div>
+      <h2 class="title">Таксономия и <span>открытие</span></h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="year">1858</div>
+        <h4>Ferdinand von Mueller описывает вид</h4>
+        <p>Фердинанд фон Мюллер описал <span class="latin">Euodia erythrococca</span> и опубликовал описание в <em>Fragmenta phytographiae Australiae</em> по образцам, собранным вблизи Уайд-Бей и Мортон-Бей.</p>
+      </div>
+      <div class="tl-item">
+        <div class="year">1997</div>
+        <h4>Томас Гордон Хартли выделяет род Dinosperma</h4>
+        <p>Томас Гордон Хартли поднял род <span class="latin">Dinosperma</span> в журнале <em>Adansonia</em> и перенёс растение фон Мюллера как <span class="latin">Dinosperma erythrococcum</span>.</p>
       </div>
     </div>
   </div>
+</section>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
+<section id="distribution">
+  <div class="container">
+    <div class="dist-grid reveal">
+      <div class="dist-image"></div>
+      <div>
+        <div class="section-label">Распространение</div>
+        <h2 class="title">Где растёт <span>tingletongue</span></h2>
+        <p style="color:var(--muted);font-weight:300;font-size:1.02rem">Растёт в дождевых лесах, часто в сухих дождевых лесах, на высотах от 60 до 1000 м над уровнем моря.</p>
+        <ul class="dist-list">
+          <li><span class="mark"></span><div><div class="k">Квинсленд</div><div class="v">Национальный парк Кутини-Паяму на крайнем севере</div></div></li>
+          <li><span class="mark"></span><div><div class="k">Новый Южный Уэльс</div><div class="v">Верховья рек Кларенс и Ричмонд</div></div></li>
+          <li><span class="mark"></span><div><div class="k">Высоты</div><div class="v">От 60 м до 1000 м над уровнем моря</div></div></li>
+          <li><span class="mark"></span><div><div class="k">Среда</div><div class="v">Дождевые леса, часто сухие дождевые леса</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Галерея</div>
+      <h2 class="title">Образы <span>растения</span></h2>
+    </div>
+    <div class="gallery reveal">
+      <div class="g-item"><div class="gcap">Dinosperma erythrococcum</div></div>
+      <div class="g-item"><div class="gcap">Листья и плоды</div></div>
+      <div class="g-item"><div class="gcap">Дождевой лес</div></div>
+      <div class="g-item"><div class="gcap">Зелень тропиков</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FANS -->
+<section id="fans" class="fans-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:40px">
+      <div class="section-label" style="justify-content:center">Сообщество</div>
+      <h2 class="title" style="margin:0 auto 0;max-width:22ch">Главные <span>фанаты Dinosperma</span></h2>
+    </div>
+    <div class="fans-grid reveal">
+      <div class="fan-card">
+        <div class="fan-photo fan-photo-1">
+          <span class="fan-badge">Фанат №1</span>
+          <div class="fan-name">Абобик</div>
+        </div>
+        <div class="fan-role">Легенда тинглтонга</div>
+      </div>
+      <div class="fan-card">
+        <div class="fan-photo fan-photo-2">
+          <span class="fan-badge">Фанат №2</span>
+          <div class="fan-name">Абобус</div>
+        </div>
+        <div class="fan-role">Хранитель листовок</div>
+      </div>
+      <div class="fan-card">
+        <div class="fan-photo fan-photo-3">
+          <span class="fan-badge">Фанат №3</span>
+          <div class="fan-name">Абибик</div>
+        </div>
+        <div class="fan-role">Голос дождевого леса</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COOKING v2 -->
+<section id="cooking" class="cook-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:40px">
+      <div class="section-label" style="justify-content:center">Мини-игра</div>
+      <h2 class="title" style="margin:0 auto 0;max-width:22ch">Кухня <span>Dinosperma</span></h2>
+    </div>
+
+    <div class="cook-wrap reveal">
+
+      <!-- FAN PICKER -->
+      <div id="fanPicker">
+        <div class="cook-head">
+          <div class="cook-title">👤 <em>Кого будем кормить?</em></div>
+        </div>
+        <div class="fan-picker" id="fanPickerGrid">
+          <div class="picker-card p-pick-1" data-fan="1">
+            <div class="p-photo"></div>
+            <div class="p-role">Легенда тинглтонга</div>
+            <div class="p-name">Абобик</div>
+            <div class="p-check">✓</div>
+          </div>
+          <div class="picker-card p-pick-2" data-fan="2">
+            <div class="p-photo"></div>
+            <div class="p-role">Хранитель листовок</div>
+            <div class="p-name">Абобус</div>
+            <div class="p-check">✓</div>
+          </div>
+          <div class="picker-card p-pick-3" data-fan="3">
+            <div class="p-photo"></div>
+            <div class="p-role">Голос дождевого леса</div>
+            <div class="p-name">Абибик</div>
+            <div class="p-check">✓</div>
+          </div>
+        </div>
+        <div class="picker-foot">
+          <div class="picker-hint">Выбери гостя, а затем <b>блюдо</b> — и накорми его!</div>
+          <button class="btn btn-primary" id="pickerNext" disabled>Далее: выбор блюда →</button>
+        </div>
+      </div>
+
+      <!-- DISH MENU -->
+      <div id="cookMenuWrap" style="display:none">
+        <div class="cook-head">
+          <div class="cook-title">🍽️ <em>Что готовим для <span id="whoName">гостя</span>?</em></div>
+          <button class="cook-back" id="backToPicker">← Сменить гостя</button>
+        </div>
+        <div class="cook-menu" id="cookMenu">
+          <button class="dish-card" data-dish="jam">
+            <div class="emoji">🍓</div>
+            <h4>Варенье из листовок</h4>
+            <p>Физика падающих ягод, кипящая кастрюля, пузыри и пар. Лови ягоды, избегай листьев!</p>
+          </button>
+          <button class="dish-card" data-dish="pie">
+            <div class="emoji">🥧</div>
+            <h4>Пирог с Dinosperma</h4>
+            <p>Ритм-игра на 3 дорожки: ноты едут вниз, жми в такт. Perfect / Good / Miss и комбо!</p>
+          </button>
+          <button class="dish-card" data-dish="smoothie">
+            <div class="emoji">🍹</div>
+            <h4>Смузи Tingletongue</h4>
+            <p>Ингредиенты летят в блендер, вращаются и смешиваются в цветной смузи!</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- JAM -->
+      <div class="cook-stage" id="stage-jam">
+        <div class="cook-head">
+          <div class="cook-title">🍓 <em>Варенье из листовок</em></div>
+          <button class="cook-back" data-back>← К меню</button>
+        </div>
+        <div class="g-hud">
+          <div class="g-stat">Ягоды: <span id="jamCaught">0</span>/12</div>
+          <div class="g-combo" id="jamCombo"></div>
+          <div class="g-stat">Промахи: <span id="jamMissed">0</span>/3</div>
+        </div>
+        <div class="g-bar"><div class="g-bar-fill" id="jamBar"></div></div>
+        <div class="cook-canvas-holder">
+          <canvas id="jamCanvas" width="800" height="480"></canvas>
+          <div class="cook-overlay" id="jamOverlay">
+            <h3>🍓 <em>Свари варенье</em></h3>
+            <p>Лови ягоды в кастрюлю. Поймай 12 ягод, не пропустив больше 2. Листья — помеха! Комбо ускоряет готовность.</p>
+            <button class="btn btn-primary" id="jamStart">Начать варку →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIE -->
+      <div class="cook-stage" id="stage-pie">
+        <div class="cook-head">
+          <div class="cook-title">🥧 <em>Пирог с Dinosperma</em></div>
+          <button class="cook-back" data-back>← К меню</button>
+        </div>
+        <div class="g-hud">
+          <div class="g-stat">Счёт: <span id="pieScore">0</span></div>
+          <div class="g-combo" id="pieCombo"></div>
+          <div class="g-stat">Точность: <span id="pieAcc">100%</span></div>
+        </div>
+        <div class="g-bar"><div class="g-bar-fill" id="pieBar"></div></div>
+        <div class="rhythm-wrap">
+          <div class="rhythm-stage">
+            <div class="pie-track" id="pieTrack">
+              <div class="pie-lane" style="left:0"><div class="lane-label">🍓</div></div>
+              <div class="pie-lane" style="left:33.333%"><div class="lane-label">🌿</div></div>
+              <div class="pie-lane" style="left:66.666%"><div class="lane-label">🍯</div></div>
+              <div class="pie-hit-zone"></div>
+            </div>
+            <div class="pie-feedback" id="pieFeedback"></div>
+            <div class="pie-keys">
+              <button class="pie-key" data-lane="0">← / A</button>
+              <button class="pie-key" data-lane="1">↓ / S</button>
+              <button class="pie-key" data-lane="2">→ / D</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SMOOTHIE -->
+      <div class="cook-stage" id="stage-smoothie">
+        <div class="cook-head">
+          <div class="cook-title">🍹 <em>Смузи Tingletongue</em></div>
+          <button class="cook-back" data-back>← К меню</button>
+        </div>
+        <div class="seq-target" id="seqTarget"></div>
+        <div class="cook-canvas-holder">
+          <canvas id="smoothieCanvas" width="800" height="420"></canvas>
+          <div class="cook-overlay" id="smoothieOverlay">
+            <h3>🍹 <em>Собери смузи</em></h3>
+            <p>Нажимай ингредиенты в порядке, показанном сверху. Каждый ингредиент летит в блендер и смешивается!</p>
+            <button class="btn btn-primary" id="smoothieStart">Начать →</button>
+          </div>
+        </div>
+        <div class="seq-buttons" id="seqButtons"></div>
+      </div>
+
+      <!-- FEEDING -->
+      <div class="feed-screen" id="feedScreen">
+        <div class="feed-stage">
+          <div class="feed-person">
+            <div class="feed-face" id="feedFace"></div>
+            <div class="mouth" id="feedMouth"></div>
+          </div>
+          <div class="feed-dish" id="feedDish">🍓</div>
+          <div class="feed-msg" id="feedMsg">Угощайся!</div>
+          <p class="feed-sub" id="feedSub"></p>
+          <div class="feed-satiety"><div class="feed-satiety-fill" id="feedSatiety"></div></div>
+          <div class="feed-actions">
+            <button class="btn btn-primary" id="feedAgain">Готовить ещё →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="quiz-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:40px">
+      <div class="section-label" style="justify-content:center">Проверь себя</div>
+      <h2 class="title" style="margin:0 auto 0;max-width:22ch">Викторина о <span>Dinosperma</span></h2>
+    </div>
+    <div class="quiz-wrap reveal" id="quizWrap">
+      <div id="quizPlay">
+        <div class="quiz-top">
+          <div class="quiz-step" id="quizStep">Вопрос 1 / 7</div>
+          <div class="quiz-score" id="quizScore">Счёт: 0</div>
+        </div>
+        <div class="quiz-bar"><div class="quiz-bar-fill" id="quizBar"></div></div>
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" style="display:none"></div>
+        <div class="quiz-next" id="quizNext"><button class="btn btn-primary" id="nextBtn">Далее →</button></div>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <div class="ring">
+          <svg width="150" height="150">
+            <circle class="bg" cx="75" cy="75" r="64" fill="none" stroke-width="10"></circle>
+            <circle class="fg" id="ringFg" cx="75" cy="75" r="64" fill="none" stroke-width="10" stroke-dasharray="402" stroke-dashoffset="402"></circle>
+          </svg>
+          <div class="pct" id="ringPct">0%</div>
+        </div>
+        <h3 id="resultTitle">Результат</h3>
+        <p id="resultText"></p>
+        <button class="btn btn-primary" id="restartBtn">Пройти заново ↻</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Dinosperma <em>erythrococcum</em></div>
+      <p style="color:var(--muted);font-size:.85rem;margin-top:10px;max-width:320px;font-weight:300">Tingletongue · clubwood · nutmeg. Эндемик северо-восточной Австралии.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Разделы</h5>
+      <a href="#about">О растении</a>
+      <a href="#description">Описание</a>
+      <a href="#taxonomy">Таксономия</a>
+      <a href="#distribution">Ареал</a>
+    </div>
+    <div class="footer-col">
+      <h5>Материал</h5>
+      <a href="#fans">Фанаты</a>
+      <a href="#cooking">Кухня</a>
+      <a href="#quiz">Викторина</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Dinosperma erythrococcum</span>
+    <span>Сделано с 🌿 для любителей ботаники</span>
+  </div>
+</footer>
+
+<script>
+/* ============ SOUND ENGINE ============ */
+const Sound = (() => {
+  let ctx = null, enabled = true, masterGain = null;
+  function ensure(){
+    if(!ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      ctx = new AC();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.22;
+      masterGain.connect(ctx.destination);
+    }
+    if(ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, dur, type='sine', vol=1, when=0, slideTo=null){
+    if(!enabled) return;
+    const c = ensure(); if(!c) return;
+    const t = c.currentTime + when;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  }
+  function noise(dur, vol=0.5, filterFreq=1200, when=0){
+    if(!enabled) return;
+    const c = ensure(); if(!c) return;
+    const t = c.currentTime + when;
+    const bufferSize = c.sampleRate * dur;
+    const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+    const data = buffer.getChannelData(0);
+    for(let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+    const ns = c.createBufferSource(); ns.buffer = buffer;
+    const filter = c.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = filterFreq;
+    const g = c.createGain();
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    ns.connect(filter); filter.connect(g); g.connect(masterGain);
+    ns.start(t); ns.stop(t + dur + 0.02);
+  }
+  return {
+    get enabled(){ return enabled; },
+    toggle(){ enabled = !enabled; if(enabled) ensure(); return enabled; },
+    click(){ tone(520, 0.08, 'square', 0.5); },
+    catch(){ tone(660, 0.08, 'sine', 0.6); tone(880, 0.1, 'sine', 0.5, 0.06); },
+    miss(){ tone(200, 0.2, 'sawtooth', 0.5, 0, 120); },
+    hit(){ tone(880, 0.1, 'sine', 0.7); tone(1320, 0.14, 'sine', 0.5, 0.05); },
+    perfect(){ tone(1047, 0.09, 'sine', 0.7); tone(1568, 0.16, 'sine', 0.6, 0.05); tone(2093, 0.22, 'sine', 0.4, 0.12); },
+    good(){ tone(784, 0.1, 'sine', 0.6); tone(988, 0.14, 'sine', 0.4, 0.05); },
+    wrong(){ tone(180, 0.18, 'square', 0.5, 0, 100); },
+    win(){ [523,659,784,1047].forEach((f,i) => tone(f, 0.18, 'sine', 0.6, i*0.1)); },
+    lose(){ [400,300,220,160].forEach((f,i) => tone(f, 0.22, 'sawtooth', 0.45, i*0.12)); },
+    nom(){ noise(0.12, 0.4, 900); tone(240, 0.12, 'sine', 0.5, 0.04, 140); setTimeout(() => noise(0.12, 0.35, 800), 250); },
+    pour(){ noise(0.35, 0.35, 600); tone(320, 0.35, 'sine', 0.3, 0, 220); },
+    bubble(){ tone(180, 0.07, 'sine', 0.4, 0, 260); }
+  };
+})();
+
+const soundToggle = document.getElementById('soundToggle');
+soundToggle.addEventListener('click', () => {
+  const on = Sound.toggle();
+  soundToggle.textContent = on ? '🔊' : '🔇';
+  soundToggle.classList.toggle('muted', !on);
+  if(on) Sound.click();
+});
+
+/* ============ SCROLL + HEADER ============ */
+const progress = document.getElementById('progress');
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = scrolled + '%';
+  header.classList.toggle('scrolled', h.scrollTop > 60);
+});
+
+/* ============ BURGER ============ */
+const burger = document.getElementById('burger');
+const navList = document.getElementById('navList');
+burger.addEventListener('click', () => { burger.classList.toggle('open'); navList.classList.toggle('open'); });
+navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); navList.classList.remove('open'); }));
+
+/* ============ REVEAL ============ */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+/* ============ TABS ============ */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    Sound.click();
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============ COOKING v2 ============ */
+(function(){
+  /* ---------- FAN PICKER ---------- */
+  const fanPicker = document.getElementById('fanPicker');
+  const cookMenuWrap = document.getElementById('cookMenuWrap');
+  const whoName = document.getElementById('whoName');
+  const pickerNext = document.getElementById('pickerNext');
+  const backToPicker = document.getElementById('backToPicker');
+  const fanCards = document.querySelectorAll('.picker-card');
+  let selectedFan = null;
+
+  const fans = {
+    1: { name:'Абобик', faceClass:'fan1' },
+    2: { name:'Абобус', faceClass:'fan2' },
+    3: { name:'Абибик', faceClass:'fan3' }
+  };
+
+  fanCards.forEach(card => {
+    card.addEventListener('click', () => {
+      Sound.click();
+      fanCards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedFan = parseInt(card.dataset.fan);
+      pickerNext.disabled = false;
+    });
+  });
+
+  pickerNext.addEventListener('click', () => {
+    if(!selectedFan) return;
+    Sound.click();
+    fanPicker.style.display = 'none';
+    cookMenuWrap.style.display = 'block';
+    whoName.textContent = fans[selectedFan].name;
+  });
+
+  backToPicker.addEventListener('click', () => {
+    Sound.click();
+    cookMenuWrap.style.display = 'none';
+    fanPicker.style.display = 'block';
+    Object.values(stages).forEach(s => s.classList.remove('active'));
+    stopAll();
+  });
+
+  /* ---------- STAGES ---------- */
+  const stages = {
+    jam: document.getElementById('stage-jam'),
+    pie: document.getElementById('stage-pie'),
+    smoothie: document.getElementById('stage-smoothie')
+  };
+  const feedScreen = document.getElementById('feedScreen');
+  const feedFace = document.getElementById('feedFace');
+  const feedMouth = document.getElementById('feedMouth');
+  const feedDish = document.getElementById('feedDish');
+  const feedMsg = document.getElementById('feedMsg');
+  const feedSub = document.getElementById('feedSub');
+  const feedSatiety = document.getElementById('feedSatiety');
+  const feedAgain = document.getElementById('feedAgain');
+  const dishEmoji = { jam:'🍓', pie:'🥧', smoothie:'🍹' };
+
+  function showMenu(){
+    Sound.click();
+    cookMenuWrap.style.display = 'block';
+    fanPicker.style.display = 'none';
+    feedScreen.classList.remove('show');
+    Object.values(stages).forEach(s => s.classList.remove('active'));
+    stopAll();
+  }
+  function openDish(dish){
+    Sound.click();
+    cookMenuWrap.style.display = 'none';
+    Object.values(stages).forEach(s => s.classList.remove('active'));
+    feedScreen.classList.remove('show');
+    stages[dish].classList.add('active');
+    stopAll();
+    if(dish === 'jam') jamInit();
+    if(dish === 'pie') pieInit();
+    if(dish === 'smoothie') smoothieInit();
+  }
+  function stopAll(){
+    if(window._jamStop) window._jamStop();
+    if(window._pieStop) window._pieStop();
+    if(window._smoothieStop) window._smoothieStop();
+  }
+
+  document.querySelectorAll('.dish-card').forEach(card => {
+    card.addEventListener('click', () => openDish(card.dataset.dish));
+  });
+  document.querySelectorAll('[data-back]').forEach(btn => btn.addEventListener('click', showMenu));
+  feedAgain.addEventListener('click', showMenu);
+
+  /* ---------- FEED ANIMATION ---------- */
+  function feed(dish, msg, sub){
+    Object.values(stages).forEach(s => s.classList.remove('active'));
+    cookMenuWrap.style.display = 'none';
+    fanPicker.style.display = 'none';
+    feedDish.textContent = dishEmoji[dish];
+    feedDish.classList.remove('show');
+    feedMsg.innerHTML = msg;
+    feedSub.textContent = sub;
+    feedFace.className = 'feed-face ' + fans[selectedFan].faceClass;
+    feedMouth.classList.remove('open');
+    feedSatiety.style.width = '0%';
+    feedScreen.classList.add('show');
+    Sound.win();
+
+    setTimeout(() => {
+      const faceRect = feedFace.getBoundingClientRect();
+      const dishRect = feedDish.getBoundingClientRect();
+      const fly = document.createElement('div');
+      fly.className = 'feed-dish-fly';
+      fly.textContent = dishEmoji[dish];
+      fly.style.left = dishRect.left + 'px';
+      fly.style.top = dishRect.top + 'px';
+      document.body.appendChild(fly);
+      requestAnimationFrame(() => {
+        fly.style.left = (faceRect.left + faceRect.width/2 - 20) + 'px';
+        fly.style.top = (faceRect.top + faceRect.height/2 + 10) + 'px';
+        fly.style.transform = 'scale(0.4) rotate(25deg)';
+        fly.style.opacity = '0';
+      });
+      setTimeout(() => {
+        fly.remove();
+        eatAnimation(faceRect, dish);
+      }, 900);
+    }, 400);
+  }
+
+  function eatAnimation(faceRect, dish){
+    const cx = faceRect.left + faceRect.width/2;
+    const cy = faceRect.top + faceRect.height/2;
+    feedFace.classList.add('eating');
+    feedMouth.classList.add('open');
+
+    let bites = 5;
+    for(let i = 0; i < bites; i++){
+      setTimeout(() => {
+        feedMouth.classList.toggle('open');
+        Sound.nom();
+        const crumbCount = 6;
+        for(let j = 0; j < crumbCount; j++){
+          const c = document.createElement('div');
+          c.className = 'crumb';
+          const size = 5 + Math.random()*6;
+          c.style.width = size + 'px';
+          c.style.height = size + 'px';
+          c.style.background = ['#ff7a2f','#e63946','#ffb066','#9be15d'][Math.floor(Math.random()*4)];
+          c.style.left = (cx + (Math.random()-0.5)*40) + 'px';
+          c.style.top = (cy + 20 + Math.random()*10) + 'px';
+          document.body.appendChild(c);
+          const angle = Math.random()*Math.PI*2;
+          const dist = 40 + Math.random()*60;
+          requestAnimationFrame(() => {
+            c.style.transition = 'all 0.7s cubic-bezier(.2,.7,.2,1)';
+            c.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist + 30}px) scale(0)`;
+            c.style.opacity = '0';
+          });
+          setTimeout(() => c.remove(), 800);
+        }
+        if(i === 2){
+          const h = document.createElement('div');
+          h.className = 'hearts';
+          h.textContent = '💚';
+          h.style.left = (cx - 10) + 'px';
+          h.style.top = (cy - 30) + 'px';
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 1400);
+        }
+      }, i * 380);
+    }
+
+    setTimeout(() => { feedSatiety.style.width = '100%'; }, 300);
+    setTimeout(() => {
+      feedFace.classList.remove('eating');
+      feedMouth.classList.remove('open');
+    }, 2400);
+  }
+
+  /* ---------- JAM ---------- */
+  let jamCleanup = null;
+  function jamInit(){
+    if(jamCleanup) jamCleanup();
+    const canvas = document.getElementById('jamCanvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('jamOverlay');
+    const startBtn = document.getElementById('jamStart');
+    const caughtEl = document.getElementById('jamCaught');
+    const missedEl = document.getElementById('jamMissed');
+    const comboEl = document.getElementById('jamCombo');
+    const barEl = document.getElementById('jamBar');
+    const W = canvas.width, H = canvas.height;
+    let running = false, rafId = null, lastTime = 0;
+    let potX = W/2; const potW = 140, potH = 56; const potY = H - potH - 16;
+    let items = [], caught = 0, missed = 0, lastSpawn = 0, spawnInt = 650;
+    let combo = 0, bubbles = [], steam = [], lastBubble = 0;
+    let keys = { l:false, r:false };
+
+    function spawn(){
+      const isBerry = Math.random() < 0.72;
+      const r = isBerry ? 15 : 18;
+      const x = r + Math.random() * (W - r*2);
+      const speed = 150 + Math.random()*150 + caught*16;
+      items.push({ x, y:-r, r, speed, isBerry, rot: Math.random()*Math.PI, vx: (Math.random()-0.5)*30 });
+    }
+    function drawPot(){
+      ctx.save(); ctx.translate(potX, potY);
+      const g = ctx.createLinearGradient(0, 0, 0, potH);
+      g.addColorStop(0, '#5a4530'); g.addColorStop(1, '#2a1a10');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(-potW/2, 0); ctx.lineTo(potW/2, 0);
+      ctx.lineTo(potW/2 - 18, potH); ctx.lineTo(-potW/2 + 18, potH);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#8a6a45';
+      ctx.beginPath(); ctx.ellipse(0, 0, potW/2, 10, 0, 0, Math.PI*2); ctx.fill();
+      const jamGrad = ctx.createLinearGradient(0, -6, 0, 12);
+      jamGrad.addColorStop(0, '#ff7a2f'); jamGrad.addColorStop(1, '#e63946');
+      ctx.fillStyle = jamGrad;
+      ctx.beginPath(); ctx.ellipse(0, 0, potW/2 - 8, 7, 0, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(-potW/2 - 4, 20, 14, Math.PI*0.6, Math.PI*1.4); ctx.stroke();
+      ctx.beginPath(); ctx.arc(potW/2 + 4, 20, 14, -Math.PI*0.4, Math.PI*0.4); ctx.stroke();
+      ctx.restore();
+      bubbles.forEach(b => {
+        ctx.fillStyle = `rgba(255,200,120,${b.life})`;
+        ctx.beginPath(); ctx.arc(potX + b.x, potY + b.y, b.r, 0, Math.PI*2); ctx.fill();
+      });
+      steam.forEach(s => {
+        ctx.fillStyle = `rgba(255,255,255,${s.life*0.25})`;
+        ctx.beginPath(); ctx.arc(potX + s.x, potY - s.y, s.r, 0, Math.PI*2); ctx.fill();
+      });
+    }
+    function drawItem(d){
+      ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot);
+      if(d.isBerry){
+        const grad = ctx.createRadialGradient(-d.r*.3,-d.r*.3,d.r*.2,0,0,d.r);
+        grad.addColorStop(0,'#ffb066'); grad.addColorStop(.6,'#ff7a2f'); grad.addColorStop(1,'#e63946');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(0, 0, d.r, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        ctx.beginPath(); ctx.arc(-d.r*.35, -d.r*.35, d.r*.28, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#2a1a10';
+        ctx.beginPath(); ctx.arc(d.r*.2, d.r*.1, d.r*.18, 0, Math.PI*2); ctx.fill();
+      } else {
+        ctx.fillStyle = '#3f8a4f';
+        ctx.beginPath(); ctx.ellipse(0, 0, d.r, d.r*0.55, 0.5, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#1f6b3f'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-d.r, 0); ctx.lineTo(d.r, 0); ctx.stroke();
+        ctx.strokeStyle = '#2a5a35'; ctx.lineWidth = 1;
+        for(let k = -2; k <= 2; k++){
+          ctx.beginPath(); ctx.moveTo(k*d.r*0.3, 0); ctx.lineTo(k*d.r*0.3 + 4, d.r*0.4); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(k*d.r*0.3, 0); ctx.lineTo(k*d.r*0.3 + 4, -d.r*0.4); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+    function update(dt){
+      if(keys.l) potX -= 440*dt;
+      if(keys.r) potX += 440*dt;
+      potX = Math.max(potW/2 + 4, Math.min(W - potW/2 - 4, potX));
+      lastSpawn += dt*1000;
+      if(lastSpawn >= spawnInt){ lastSpawn = 0; spawn(); spawnInt = Math.max(280, 650 - caught*14); }
+      lastBubble += dt*1000;
+      if(lastBubble > 140){ lastBubble = 0; bubbles.push({ x:(Math.random()-0.5)*(potW-30), y: 4, r: 2 + Math.random()*4, life: 1 }); }
+      bubbles.forEach(b => { b.y -= 40*dt; b.life -= dt*0.7; });
+      bubbles = bubbles.filter(b => b.life > 0);
+      if(Math.random() < 0.35){ steam.push({ x:(Math.random()-0.5)*(potW-30), y: 0, r: 6 + Math.random()*10, life: 1 }); }
+      steam.forEach(s => { s.y += 40*dt; s.life -= dt*0.5; s.r += dt*10; });
+      steam = steam.filter(s => s.life > 0);
+
+      for(let i = items.length - 1; i >= 0; i--){
+        const d = items[i];
+        d.x += d.vx*dt; d.y += d.speed*dt; d.rot += dt*1.5;
+        if(d.x < d.r || d.x > W - d.r) d.vx *= -1;
+        const caughtIt = d.y + d.r >= potY && d.y - d.r <= potY + potH && d.x >= potX - potW/2 && d.x <= potX + potW/2;
+        if(caughtIt){
+          if(d.isBerry){
+            caught++; combo++; Sound.catch();
+            if(combo >= 3) comboEl.textContent = `🔥 Комбо x${combo}`; else comboEl.textContent = '';
+          } else {
+            missed++; combo = 0; comboEl.textContent = '';
+            Sound.miss();
+          }
+          caughtEl.textContent = caught;
+          missedEl.textContent = missed;
+          barEl.style.width = (caught/12*100) + '%';
+          items.splice(i, 1);
+          if(caught >= 12){ endWin(); return; }
+          if(missed >= 3){ endLose(); return; }
+          continue;
+        }
+        if(d.y - d.r > H){
+          if(d.isBerry){
+            missed++; combo = 0;
+            missedEl.textContent = missed;
+            Sound.miss();
+            if(missed >= 3){ endLose(); return; }
+          }
+          items.splice(i, 1);
+        }
+      }
+    }
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      const bg = ctx.createRadialGradient(W/2, 0, 60, W/2, H, H);
+      bg.addColorStop(0, 'rgba(255,122,47,.22)'); bg.addColorStop(1, 'rgba(11,20,16,.96)');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(155,225,93,.05)';
+      for(let k = 0; k < 6; k++){
+        const x = (k * 137) % W, y = (k * 89) % H;
+        ctx.beginPath(); ctx.ellipse(x, y, 40, 22, k*0.7, 0, Math.PI*2); ctx.fill();
+      }
+      items.forEach(drawItem);
+      drawPot();
+    }
+    function loop(ts){
+      if(!running) return;
+      if(!lastTime) lastTime = ts;
+      const dt = Math.min((ts - lastTime)/1000, 0.05); lastTime = ts;
+      update(dt); draw();
+      if(running) rafId = requestAnimationFrame(loop);
+    }
+    function start(){
+      Sound.click();
+      items = []; caught = 0; missed = 0; combo = 0; bubbles = []; steam = [];
+      potX = W/2; lastSpawn = 0; spawnInt = 650; lastTime = 0;
+      caughtEl.textContent = '0'; missedEl.textContent = '0'; comboEl.textContent = '';
+      barEl.style.width = '0%';
+      overlay.classList.add('hidden');
+      running = true; cancelAnimationFrame(rafId); rafId = requestAnimationFrame(loop);
+    }
+    function stop(){ running = false; cancelAnimationFrame(rafId); }
+    function endWin(){
+      stop(); overlay.classList.remove('hidden'); Sound.win();
+      overlay.querySelector('h3').innerHTML = '🍓 <em>Варенье готово!</em>';
+      overlay.querySelector('p').textContent = `Поймано ${caught} ягод. Идеальное варенье!`;
+      startBtn.textContent = 'Сварить снова ↻';
+      setTimeout(() => feed('jam', '🍓 <em>Гость в восторге!</em>', 'Варенье из листовок — пальчики оближешь. Ты накормил гостя!'), 900);
+    }
+    function endLose(){
+      stop(); overlay.classList.remove('hidden'); Sound.lose();
+      overlay.querySelector('h3').innerHTML = 'Ой… <em>варенье не вышло</em>';
+      overlay.querySelector('p').textContent = 'Слишком много промахов. Попробуй ещё раз!';
+      startBtn.textContent = 'Попробовать снова ↻';
+    }
+    function pointerPos(e){
+      const rect = canvas.getBoundingClientRect();
+      const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      return cx * (W / rect.width);
+    }
+    canvas.addEventListener('mousemove', e => { if(running) potX = pointerPos(e); });
+    canvas.addEventListener('touchmove', e => { if(!running) return; e.preventDefault(); potX = pointerPos(e); }, { passive:false });
+    canvas.addEventListener('touchstart', e => { if(running) potX = pointerPos(e); }, { passive:true });
+    const kd = e => { if(e.key==='ArrowLeft') keys.l=true; if(e.key==='ArrowRight') keys.r=true; };
+    const ku = e => { if(e.key==='ArrowLeft') keys.l=false; if(e.key==='ArrowRight') keys.r=false; };
+    window.addEventListener('keydown', kd);
+    window.addEventListener('keyup', ku);
+    startBtn.addEventListener('click', start);
+
+    jamCleanup = () => { stop(); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
+    window._jamStop = stop;
+  }
+
+  /* ---------- PIE (3-lane rhythm) ---------- */
+  let pieCleanup = null;
+  function pieInit(){
+    if(pieCleanup) pieCleanup();
+    const track = document.getElementById('pieTrack');
+    const feedback = document.getElementById('pieFeedback');
+    const scoreEl = document.getElementById('pieScore');
+    const comboEl = document.getElementById('pieCombo');
+    const accEl = document.getElementById('pieAcc');
+    const barEl = document.getElementById('pieBar');
+    const keys = document.querySelectorAll('.pie-key');
+    const W = track.clientWidth;
+    const laneW = W / 3;
+    const hitY = track.clientHeight - 34;
+    let notes = [];
+    let running = false, rafId = null, lastTime = 0;
+    let score = 0, combo = 0, maxCombo = 0, hits = 0, total = 0, perfects = 0;
+    let spawnTimer = 0, spawnEvery = 620, noteSpeed = 260;
+    let duration = 24000, elapsed = 0, ended = false;
+
+    function laneX(lane){ return laneW * lane + laneW / 2; }
+    function spawnNote(){
+      const lane = Math.floor(Math.random() * 3);
+      const el = document.createElement('div');
+      el.className = 'pie-note';
+      const emojis = ['🍓','🌿','🍯'];
+      el.textContent = emojis[lane];
+      el.style.left = laneX(lane) + 'px';
+      el.style.top = '-40px';
+      track.appendChild(el);
+      notes.push({ el, lane, y: -40, hit: false });
+    }
+    function update(dt){
+      elapsed += dt * 1000;
+      spawnTimer += dt * 1000;
+      if(spawnTimer >= spawnEvery && elapsed < duration){
+        spawnTimer = 0; spawnNote();
+        spawnEvery = Math.max(340, spawnEvery - 8);
+      }
+      for(let i = notes.length - 1; i >= 0; i--){
+        const n = notes[i];
+        if(n.hit){ notes.splice(i, 1); continue; }
+        n.y += noteSpeed * dt; n.el.style.top = n.y + 'px';
+        if(n.y > hitY + 60){
+          total++; combo = 0; comboEl.textContent = '';
+          feedback.textContent = 'Miss'; feedback.style.color = 'var(--red)';
+          Sound.miss(); n.el.remove(); notes.splice(i, 1); updateHUD();
+        }
+      }
+      barEl.style.width = Math.min(100, elapsed/duration*100) + '%';
+      if(elapsed >= duration && notes.length === 0 && !ended){ ended = true; setTimeout(finish, 600); }
+    }
+    function updateHUD(){
+      scoreEl.textContent = score;
+      accEl.textContent = total > 0 ? Math.round((hits/total)*100) + '%' : '100%';
+    }
+    function pressLane(lane){
+      if(!running || ended) return;
+      let best = null, bestDist = Infinity;
+      for(const n of notes){
+        if(n.lane !== lane || n.hit) continue;
+        const dist = Math.abs(n.y - hitY);
+        if(dist < bestDist){ bestDist = dist; best = n; }
+      }
+      if(best && bestDist < 70){
+        best.hit = true; best.el.classList.add('hit');
+        hits++; total++;
+        let quality = 'Good', gain = 5;
+        if(bestDist < 22){ quality = 'Perfect'; gain = 10; perfects++; Sound.perfect(); }
+        else { Sound.good(); }
+        combo++; maxCombo = Math.max(maxCombo, combo);
+        score += gain + Math.min(combo, 10);
+        comboEl.textContent = combo >= 3 ? `🔥 Комбо x${combo}` : '';
+        feedback.textContent = `${quality} +${gain}`;
+        feedback.style.color = quality === 'Perfect' ? 'var(--lime)' : 'var(--cream)';
+        updateHUD();
+        setTimeout(() => best.el.remove(), 350);
+      } else {
+        combo = 0; comboEl.textContent = '';
+        Sound.wrong();
+        feedback.textContent = 'Мимо!'; feedback.style.color = 'var(--red)';
+      }
+    }
+    function finish(){
+      stop();
+      const acc = total > 0 ? Math.round((hits/total)*100) : 0;
+      const passed = acc >= 60 && hits >= 10;
+      if(passed){
+        Sound.win();
+        feedback.textContent = `🥧 Пирог готов! Точность ${acc}%, счёт ${score}`;
+        feedback.style.color = 'var(--lime)';
+        setTimeout(() => feed('pie', '🥧 <em>Пирог удался!</em>', `Гость уплетает пирог с Dinosperma за обе щеки. Точность: ${acc}%.`), 900);
+      } else {
+        Sound.lose();
+        feedback.textContent = `Пирог подгорел… Точность ${acc}%. Попробуй ещё!`;
+        feedback.style.color = 'var(--red)';
+        setTimeout(() => { notes.forEach(n => n.el.remove()); notes = []; reset(); }, 1600);
+      }
+    }
+    function reset(){
+      ended = false; running = true; lastTime = 0; elapsed = 0;
+      score = 0; combo = 0; maxCombo = 0; hits = 0; total = 0; perfects = 0;
+      spawnTimer = 0; spawnEvery = 620; noteSpeed = 260;
+      notes.forEach(n => n.el.remove()); notes = [];
+      feedback.textContent = ''; comboEl.textContent = '';
+      scoreEl.textContent = '0'; accEl.textContent = '100%'; barEl.style.width = '0%';
+      cancelAnimationFrame(rafId); rafId = requestAnimationFrame(loop);
+    }
+    function loop(ts){
+      if(!running) return;
+      if(!lastTime) lastTime = ts;
+      const dt = Math.min((ts - lastTime)/1000, 0.05); lastTime = ts;
+      update(dt);
+      if(running) rafId = requestAnimationFrame(loop);
+    }
+    function stop(){ running = false; cancelAnimationFrame(rafId); }
+
+    keys.forEach(k => {
+      k.addEventListener('click', () => {
+        pressLane(parseInt(k.dataset.lane));
+        k.classList.add('pressed');
+        setTimeout(() => k.classList.remove('pressed'), 120);
+      });
+    });
+    const onKey = e => {
+      if(!document.getElementById('stage-pie').classList.contains('active')) return;
+      const map = { 'ArrowLeft':0, 'a':0, 'ArrowDown':1, 's':1, 'ArrowRight':2, 'd':2 };
+      if(map[e.key.toLowerCase()] !== undefined){
+        e.preventDefault();
+        pressLane(map[e.key.toLowerCase()]);
+        keys[map[e.key.toLowerCase()]].classList.add('pressed');
+        setTimeout(() => keys[map[e.key.toLowerCase()]].classList.remove('pressed'), 120);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    setTimeout(reset, 100);
+    pieCleanup = () => { stop(); window.removeEventListener('keydown', onKey); };
+    window._pieStop = stop;
+  }
+
+  /* ---------- SMOOTHIE ---------- */
+  let smoothieCleanup = null;
+  function smoothieInit(){
+    if(smoothieCleanup) smoothieCleanup();
+    const canvas = document.getElementById('smoothieCanvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('smoothieOverlay');
+    const startBtn = document.getElementById('smoothieStart');
+    const targetEl = document.getElementById('seqTarget');
+    const buttonsEl = document.getElementById('seqButtons');
+    const W = canvas.width, H = canvas.height;
+    const ingredients = [
+      { key:'berry', emoji:'🍓', name:'Листовки', color:'#e63946' },
+      { key:'leaf', emoji:'🌿', name:'Лист', color:'#3f8a4f' },
+      { key:'water', emoji:'💧', name:'Вода', color:'#4fc3f7' },
+      { key:'ice', emoji:'🧊', name:'Лёд', color:'#b3e5fc' },
+      { key:'honey', emoji:'🍯', name:'Мёд', color:'#ffb300' }
+    ];
+    const sequence = ['berry','leaf','water','honey'];
+    let step = 0, active = false, running = false, rafId = null, lastTime = 0;
+    let targetFill = 0;
+    let flying = [], swirlSpeed = 0;
+    let mixedColor = '#5a2a1a';
+    let mixedParticles = [];
+
+    function renderTargets(){
+      targetEl.innerHTML = '';
+      sequence.forEach((k, i) => {
+        const ing = ingredients.find(x => x.key === k);
+        const slot = document.createElement('div');
+        slot.className = 'slot' + (i < step ? ' done' : '');
+        slot.textContent = ing.emoji;
+        targetEl.appendChild(slot);
+      });
+    }
+    function renderButtons(){
+      buttonsEl.innerHTML = '';
+      const shuffled = [...ingredients].sort(() => Math.random() - 0.5);
+      shuffled.forEach(ing => {
+        const btn = document.createElement('button');
+        btn.className = 'seq-btn';
+        btn.textContent = ing.emoji;
+        btn.title = ing.name;
+        btn.addEventListener('click', () => choose(ing));
+        buttonsEl.appendChild(btn);
+      });
+    }
+    function choose(ing){
+      if(!active) return;
+      if(ing.key === sequence[step]){
+        step++;
+        Sound.click();
+        flying.push({ emoji: ing.emoji, color: ing.color, t: 0, fromX: W/2 + (Math.random()-0.5)*100, fromY: -40, toX: W/2, toY: H/2 + 40 });
+        renderTargets();
+        buttonsEl.querySelectorAll('.seq-btn').forEach(b => { if(b.textContent === ing.emoji) b.classList.add('disabled'); });
+        if(step >= sequence.length){
+          active = false;
+          setTimeout(() => { finishSmoothie(); }, 1400);
+        }
+      } else {
+        Sound.wrong();
+        const btn = [...buttonsEl.querySelectorAll('.seq-btn')].find(b => b.textContent === ing.emoji);
+        if(btn){ btn.classList.add('wrong'); setTimeout(() => btn.classList.remove('wrong'), 400); }
+      }
+    }
+    function lighten(hex, amt){
+      const num = parseInt(hex.slice(1), 16);
+      let r = (num >> 16) + amt; let g = ((num >> 8) & 0xff) + amt; let b = (num & 0xff) + amt;
+      r = Math.max(0, Math.min(255, r)); g = Math.max(0, Math.min(255, g)); b = Math.max(0, Math.min(255, b));
+      return `rgb(${r},${g},${b})`;
+    }
+    function mixColors(c1, c2, t){
+      const p = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+      const a = p(c1), b = p(c2);
+      const r = Math.round(a[0]*(1-t) + b[0]*t);
+      const g = Math.round(a[1]*(1-t) + b[1]*t);
+      const bl = Math.round(a[2]*(1-t) + b[2]*t);
+      return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${bl.toString(16).padStart(2,'0')}`;
+    }
+    function drawBlender(){
+      const cx = W/2, baseY = H - 60;
+      const bodyW = 180, bodyH = 260, topY = baseY - bodyH;
+      ctx.fillStyle = 'rgba(0,0,0,.4)';
+      ctx.beginPath(); ctx.ellipse(cx, baseY + 10, bodyW/2 + 20, 18, 0, 0, Math.PI*2); ctx.fill();
+      const baseGrad = ctx.createLinearGradient(0, baseY, 0, baseY + 50);
+      baseGrad.addColorStop(0, '#3a3a3a'); baseGrad.addColorStop(1, '#1a1a1a');
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(cx - bodyW/2 - 20, baseY, bodyW + 40, 50);
+      ctx.fillStyle = '#9be15d'; ctx.beginPath(); ctx.arc(cx - 50, baseY + 25, 8, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#ff7a2f'; ctx.beginPath(); ctx.arc(cx, baseY + 25, 8, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#e63946'; ctx.beginPath(); ctx.arc(cx + 50, baseY + 25, 8, 0, Math.PI*2); ctx.fill();
+      const glassGrad = ctx.createLinearGradient(cx - bodyW/2, topY, cx + bodyW/2, baseY);
+      glassGrad.addColorStop(0, 'rgba(255,255,255,.15)');
+      glassGrad.addColorStop(0.5, 'rgba(255,255,255,.05)');
+      glassGrad.addColorStop(1, 'rgba(255,255,255,.1)');
+      ctx.fillStyle = glassGrad;
+      ctx.beginPath();
+      ctx.moveTo(cx - bodyW/2 + 10, topY); ctx.lineTo(cx + bodyW/2 - 10, topY);
+      ctx.lineTo(cx + bodyW/2 - 20, baseY); ctx.lineTo(cx - bodyW/2 + 20, baseY);
+      ctx.closePath(); ctx.fill();
+      const fillH = bodyH * 0.75 * targetFill;
+      if(fillH > 0){
+        const liquidGrad = ctx.createLinearGradient(0, baseY - fillH, 0, baseY);
+        liquidGrad.addColorStop(0, lighten(mixedColor, 30));
+        liquidGrad.addColorStop(1, mixedColor);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx - bodyW/2 + 12, baseY - fillH);
+        ctx.lineTo(cx + bodyW/2 - 12, baseY - fillH);
+        ctx.lineTo(cx + bodyW/2 - 20, baseY);
+        ctx.lineTo(cx - bodyW/2 + 20, baseY);
+        ctx.closePath();
+        ctx.fillStyle = liquidGrad; ctx.fill();
+        mixedParticles.forEach(p => {
+          const px = cx + Math.cos(p.a) * p.r * (1 - p.life*0.3);
+          const py = baseY - fillH/2 + Math.sin(p.a) * p.r * 0.4;
+          ctx.fillStyle = p.color; ctx.globalAlpha = p.life;
+          ctx.beginPath(); ctx.arc(px, py, p.size, 0, Math.PI*2); ctx.fill();
+        });
+        ctx.globalAlpha = 1; ctx.restore();
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - bodyW/2 + 10, topY); ctx.lineTo(cx + bodyW/2 - 10, topY);
+      ctx.lineTo(cx + bodyW/2 - 20, baseY); ctx.lineTo(cx - bodyW/2 + 20, baseY);
+      ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = '#2a2a2a';
+      ctx.fillRect(cx - bodyW/2, topY - 12, bodyW, 16);
+      ctx.fillStyle = '#444';
+      ctx.fillRect(cx - 14, topY - 22, 28, 12);
+    }
+    function drawFlying(){
+      flying.forEach(f => {
+        const x = f.fromX + (f.toX - f.fromX) * f.t;
+        const y = f.fromY + (f.toY - f.fromY) * f.t + Math.sin(f.t * Math.PI) * -60;
+        const size = 44 * (1 - f.t * 0.3);
+        ctx.font = `${size}px serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(f.emoji, x, y);
+      });
+    }
+    function update(dt){
+      for(let i = flying.length - 1; i >= 0; i--){
+        const f = flying[i]; f.t += dt * 1.5;
+        if(f.t >= 1){
+          targetFill = Math.min(1, targetFill + 0.25);
+          mixedColor = mixColors(mixedColor, f.color, 0.35);
+          swirlSpeed = 8;
+          Sound.pour();
+          for(let k = 0; k < 10; k++){
+            mixedParticles.push({ a: Math.random()*Math.PI*2, r: 10 + Math.random()*60, size: 2 + Math.random()*4, color: f.color, life: 1 });
+          }
+          flying.splice(i, 1);
+        }
+      }
+      swirlSpeed *= 0.96;
+      mixedParticles.forEach(p => { p.a += swirlSpeed * dt * 0.6; p.life -= dt * 0.25; });
+      mixedParticles = mixedParticles.filter(p => p.life > 0);
+    }
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      const bg = ctx.createRadialGradient(W/2, H/2, 100, W/2, H/2, W);
+      bg.addColorStop(0, 'rgba(255,122,47,.18)'); bg.addColorStop(1, 'rgba(11,20,16,.96)');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      drawBlender(); drawFlying();
+    }
+    function loop(ts){
+      if(!running) return;
+      if(!lastTime) lastTime = ts;
+      const dt = Math.min((ts - lastTime)/1000, 0.05); lastTime = ts;
+      update(dt); draw(); rafId = requestAnimationFrame(loop);
+    }
+    function start(){
+      Sound.click();
+      step = 0; active = true; targetFill = 0; flying = []; mixedParticles = [];
+      mixedColor = '#5a2a1a'; swirlSpeed = 0;
+      overlay.classList.add('hidden');
+      renderTargets(); renderButtons();
+      running = true; lastTime = 0;
+      cancelAnimationFrame(rafId); rafId = requestAnimationFrame(loop);
+    }
+    function stop(){ running = false; cancelAnimationFrame(rafId); }
+    function finishSmoothie(){
+      targetFill = 1; mixedColor = '#e63946'; swirlSpeed = 25;
+      setTimeout(() => {
+        stop(); Sound.win();
+        feed('smoothie', '🍹 <em>Смузи готов!</em>', 'Tingletongue-смузи освежает. Гость доволен!');
+      }, 1200);
+    }
+    startBtn.addEventListener('click', start);
+    renderTargets(); renderButtons(); drawBlender(); draw();
+    smoothieCleanup = () => { stop(); active = false; };
+    window._smoothieStop = stop;
+  }
+})();
+
+/* ============ QUIZ ============ */
+const quizData = [
+  { q:'Сколько видов содержит род Dinosperma?', options:['Один','Три','Семь','Двенадцать'], correct:0, feedback:'Род Dinosperma содержит единственный вид — <b>Dinosperma erythrococcum</b>.' },
+  { q:'Какой из вариантов НЕ является народным названием растения?', options:['Tingletongue','Clubwood','Nutmeg','Ironbark'], correct:3, feedback:'Народные названия: <b>tingletongue</b>, <b>clubwood</b> и <b>nutmeg</b>. Ironbark — другое дерево.' },
+  { q:'Какова максимальная высота дерева?', options:['5 м','12 м','23 м','40 м'], correct:2, feedback:'Дерево обычно достигает высоты <b>23 м (75 футов)</b>.' },
+  { q:'Сколько тычинок в цветке Dinosperma erythrococcum?', options:['Четыре','Шесть','Восемь','Десять'], correct:2, feedback:'В цветке <b>восемь тычинок</b> примерно той же длины, что и лепестки.' },
+  { q:'Какого цвета зрелые плоды-листовки?', options:['Синие','Оранжево-красные','Зелёные','Белые'], correct:1, feedback:'Плоды — <b>оранжево-красные</b>, слегка мясистые листовки длиной 6–8,5 мм.' },
+  { q:'Кто в 1858 году описал вид как Euodia erythrococca?', options:['Томас Гордон Хартли','Фердинанд фон Мюллер','Карл Линней','Джозеф Бэнкс'], correct:1, feedback:'<b>Фердинанд фон Мюллер</b> описал Euodia erythrococca в 1858 году в Fragmenta phytographiae Australiae.' },
+  { q:'В каком году Томас Гордон Хартли выделил род Dinosperma?', options:['1858','1958','1987','1997'], correct:3, feedback:'В <b>1997 году</b> Хартли поднял род Dinosperma в журнале Adansonia.' }
+];
+const quizPlay = document.getElementById('quizPlay'), quizResult = document.getElementById('quizResult');
+const quizStep = document.getElementById('quizStep'), quizScore = document.getElementById('quizScore');
+const quizBar = document.getElementById('quizBar'), quizQ = document.getElementById('quizQ');
+const quizOptions = document.getElementById('quizOptions'), quizFeedback = document.getElementById('quizFeedback');
+const quizNext = document.getElementById('quizNext'), nextBtn = document.getElementById('nextBtn');
+const ringFg = document.getElementById('ringFg'), ringPct = document.getElementById('ringPct');
+const resultTitle = document.getElementById('resultTitle'), resultText = document.getElementById('resultText');
+const restartBtn = document.getElementById('restartBtn');
+let current = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  answered = false;
+  const item = quizData[current];
+  quizStep.textContent = `Вопрос ${current+1} / ${quizData.length}`;
+  quizScore.textContent = `Счёт: ${score}`;
+  quizBar.style.width = (current/quizData.length*100) + '%';
+  quizQ.textContent = item.q;
+  quizFeedback.style.display = 'none';
+  quizNext.classList.remove('show');
+  quizOptions.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  item.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.innerHTML = `<span class="key">${letters[i]}</span><span>${opt}</span>`;
+    btn.addEventListener('click', () => selectAnswer(i, btn));
+    quizOptions.appendChild(btn);
+  });
+}
+function selectAnswer(index, btn) {
+  if (answered) return; answered = true;
+  const item = quizData[current];
+  const allOpts = quizOptions.querySelectorAll('.quiz-opt');
+  allOpts.forEach(o => o.classList.add('disabled'));
+  if (index === item.correct) {
+    btn.classList.add('correct'); score++; Sound.hit();
+    quizScore.textContent = `Счёт: ${score}`;
+    quizFeedback.innerHTML = `✅ <b>Верно!</b> ${item.feedback}`;
+  } else {
+    btn.classList.add('wrong'); Sound.wrong();
+    allOpts[item.correct].classList.add('correct');
+    quizFeedback.innerHTML = `❌ <b>Неверно.</b> ${item.feedback}`;
+  }
+  quizFeedback.style.display = 'block';
+  quizNext.classList.add('show');
+  nextBtn.textContent = (current === quizData.length - 1) ? 'Показать результат →' : 'Далее →';
+}
+nextBtn.addEventListener('click', () => {
+  Sound.click();
+  if (current < quizData.length - 1) { current++; renderQuestion(); } else showResult();
+});
+function showResult() {
+  quizPlay.style.display = 'none'; quizResult.classList.add('show');
+  const pct = Math.round((score/quizData.length)*100);
+  const circumference = 2 * Math.PI * 64;
+  ringFg.style.strokeDasharray = circumference;
+  ringFg.style.strokeDashoffset = circumference;
+  setTimeout(() => { ringFg.style.strokeDashoffset = circumference*(1 - pct/100); }, 100);
+  ringPct.textContent = pct + '%';
+  if (pct === 100) { resultTitle.innerHTML = 'Идеально! <em>Ботаник-эксперт</em>'; resultText.textContent = 'Вы знаете о Dinosperma erythrococcum всё. Поздравляем!'; Sound.win(); }
+  else if (pct >= 70) { resultTitle.innerHTML = 'Отличный результат! <em>Знаток флоры</em>'; resultText.textContent = 'Вы хорошо разбираетесь в этом редком австралийском дереве.'; Sound.win(); }
+  else if (pct >= 40) { resultTitle.innerHTML = 'Неплохо, но есть <em>куда расти</em>'; resultText.textContent = 'Перечитайте разделы о морфологии и таксономии и попробуйте снова.'; Sound.lose(); }
+  else { resultTitle.innerHTML = 'Стоит <em>повторить материал</em>'; resultText.textContent = 'Вернитесь к описанию растения — и викторина покорится вам.'; Sound.lose(); }
+}
+restartBtn.addEventListener('click', () => {
+  Sound.click();
+  current = 0; score = 0;
+  quizResult.classList.remove('show');
+  quizPlay.style.display = 'block';
+  ringFg.style.strokeDashoffset = 402;
+  renderQuestion();
+});
+renderQuestion();
+</script>
 </body>
 </html>
